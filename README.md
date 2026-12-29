@@ -14,6 +14,14 @@ and subdivision catalogs. It provides ISO 3166-1 country records, ISO 4217
 currency records, and ISO 3166-2 administrative subdivisions from a pinned
 Choros data export, with no runtime dependencies or network access.
 
+## Installation
+
+Requires Python 3.10 or later.
+
+```sh
+pip install choros
+```
+
 ## Quick start
 
 ```python
@@ -39,9 +47,6 @@ sc = subdivision.by_code("br-sc")
 assert sc is not None
 assert sc.name == "Santa Catarina"
 ```
-
-Install from a checkout with `python -m pip install .`. The package is not on
-PyPI yet.
 
 ## API
 
