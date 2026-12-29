@@ -5,6 +5,13 @@ All notable changes to this package are documented in this file. Versions follow
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
+### Added
+
+- The lazy-loaded `search` module (`choros.search.countries`, `currencies`, and `timezones`) for ranked, typo-tolerant multilingual lookup with exact identifier, symbol, TLD, flag, and calling-code precedence.
+- Updated bundled data export to `v1.20261229.3`, including 136 ranked search conformance cases.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added
