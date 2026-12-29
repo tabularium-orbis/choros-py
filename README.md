@@ -23,10 +23,13 @@ brazil = by_alpha2("br")
 assert brazil is not None
 assert brazil.name == "Brazil"
 assert brazil.numeric == "076"
+assert brazil.capital == "Brasília"
+assert brazil.calling_codes == ("55",)
 
 usd = by_currency_code("usd")
 assert usd is not None
 assert usd.name == "US Dollar"
+assert usd.minor_units == 2
 
 sc = subdivision.by_code("br-sc")
 assert sc is not None
@@ -51,9 +54,15 @@ PyPI yet.
   `by_category()` provide subdivision queries.
 
 Lookup functions return a frozen record or `None` when no record matches.
-`Country` exposes `alpha2`, `alpha3`, `numeric`, `name`, `official_name`, and
-`flag`. `Currency` exposes `code`, `numeric`, and `name`. `Subdivision` exposes
-`code`, `country`, `name`, `category`, and `parent`.
+
+- `Country` exposes `alpha2`, `alpha3`, `numeric`, `name`, `official_name`, `flag`,
+  `aliases`, `demonym`, `capital`, `region`, `region_name`, `subregion`,
+  `subregion_name`, `currencies`, `languages`, `calling_codes`, `tld`, `ioc`,
+  `fifa`, `vehicle_code`, `independent`, and `user_assigned`.
+- `Currency` exposes `code`, `numeric`, `name`, `symbol`, `minor_units`, and
+  `countries`. `minor_units` follows Unicode CLDR where available, which can differ
+  from ISO 4217: the Hungarian forint has 0, not 2.
+- `Subdivision` exposes `code`, `country`, `name`, `category`, and `parent`.
 
 Countries cover ISO 3166-1 plus Kosovo, under its user-assigned code `XK`. Kosovo
 has no ISO numeric code, so its `numeric` is empty. `DATA_VERSION` is the Choros
@@ -80,17 +89,16 @@ generator, Python build tools, or network access.
 
 ## Roadmap
 
-The current Python slice covers the country and currency catalogs in the Rust
-crate and adds ISO subdivisions from the Go library. The broader Go library is
-the parity target for future work, including richer country metadata,
-historical codes, localized names, locale preferences, phone and address data,
+The Python package and the Rust crate cover the same country, currency and
+subdivision catalogs. The broader Go library is the parity target for future
+work, including country coordinates, historical codes, localized names, locale preferences, phone and address data,
 holidays, time zones, geography, groups, and travel information.
 
 ## Licensing
 
 Choros-authored Python code and data are licensed under Apache-2.0. The
-generated country, currency, and subdivision tables derive from `iso-codes` and
-are licensed under LGPL-2.1-or-later. The export files in `data/` also contain
-Unicode CLDR data under Unicode-3.0. The package metadata declares all three licenses. See
+generated country, currency, and subdivision tables and the export files in
+`data/` contain `iso-codes` data under LGPL-2.1-or-later and Unicode CLDR data
+under Unicode-3.0. The package metadata declares all three licenses. See
 `LICENSES/`, `data/data-licenses.md` and `data/manifest.json` for license and
 provenance details.

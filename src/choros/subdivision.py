@@ -23,8 +23,32 @@ def _code_key(value: str) -> str:
     return ascii_upper(value.strip())
 
 
+# Letters and apostrophes that NFKD leaves as they are.
+_PLAIN = str.maketrans(
+    {
+        "æ": "ae",
+        "ð": "d",
+        "ø": "o",
+        "þ": "th",
+        "đ": "d",
+        "ħ": "h",
+        "ı": "i",
+        "ĸ": "k",
+        "ŀ": "l",
+        "ł": "l",
+        "ŉ": "n",
+        "ŋ": "n",
+        "œ": "oe",
+        "ŧ": "t",
+        "\u2018": "'",
+        "\u2019": "'",
+        "\u02bc": "'",
+    }
+)
+
+
 def _name_key(value: str) -> str:
-    normalized = unicodedata.normalize("NFKD", value.casefold().strip())
+    normalized = unicodedata.normalize("NFKD", value.casefold().strip()).translate(_PLAIN)
     return "".join(char for char in normalized if not unicodedata.combining(char))
 
 
