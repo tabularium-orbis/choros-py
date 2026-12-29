@@ -57,6 +57,7 @@ jobs:
       - name: Check generated tables
         run: python generate.py --check
       - name: Build and test the installed wheel
+        shell: bash
         run: |
           python -m pip install build
           python -m build
