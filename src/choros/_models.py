@@ -4,6 +4,16 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True, slots=True)
+class Coordinates:
+    """A position in decimal degrees."""
+
+    latitude: float
+    """Degrees north of the equator; negative values are south."""
+    longitude: float
+    """Degrees east of Greenwich; negative values are west."""
+
+
+@dataclass(frozen=True, slots=True)
 class Country:
     """A country record from ISO 3166-1, or Kosovo under its user-assigned code ``XK``.
 
@@ -20,6 +30,13 @@ class Country:
     """Other names in common use, such as ``Czech Republic``."""
     demonym: str | None
     capital: str | None
+    coordinates: Coordinates | None
+    """A reference position: usually the city of the first IANA time zone listed for it.
+
+    It is not the country's centre and can be far from the capital: for Brazil it is
+    the island of Fernando de Noronha. ``None`` for the uninhabited Bouvet Island and
+    Heard Island and McDonald Islands, which have no time zone.
+    """
     region: str
     """UN M49 region code, such as ``019``."""
     region_name: str
