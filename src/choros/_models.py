@@ -24,6 +24,33 @@ class Country:
     name: str
     official_name: str | None
     flag: str
+    aliases: tuple[str, ...]
+    """Other names in common use, such as ``Czech Republic``."""
+    demonym: str | None
+    capital: str | None
+    region: str
+    """UN M49 region code, such as ``019``."""
+    region_name: str
+    subregion: str
+    """UN M49 subregion code, such as ``005``."""
+    subregion_name: str
+    currencies: tuple[str, ...]
+    """ISO 4217 codes of the currencies in use."""
+    languages: tuple[str, ...]
+    """Language codes, such as ``pt``."""
+    calling_codes: tuple[str, ...]
+    """International calling codes without the plus sign, such as ``55``."""
+    tld: str | None
+    """Country-code top-level domain, such as ``.br``."""
+    ioc: str | None
+    """International Olympic Committee code."""
+    fifa: str | None
+    vehicle_code: str | None
+    """International vehicle registration code."""
+    independent: bool
+    """Whether the country is independent, rather than a dependent territory."""
+    user_assigned: bool
+    """Whether the code is user-assigned instead of part of ISO 3166-1."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,6 +60,15 @@ class Currency:
     code: str
     numeric: str
     name: str
+    symbol: str | None
+    """Symbol, such as ``R$``, when there is one."""
+    minor_units: int
+    """Number of decimal places.
+
+    Follows Unicode CLDR where available, which can differ from ISO 4217.
+    """
+    countries: tuple[str, ...]
+    """Two-letter codes of the countries that use the currency."""
 
 
 @dataclass(frozen=True, slots=True)

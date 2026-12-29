@@ -37,6 +37,32 @@ class CountryAndCurrencyTests(unittest.TestCase):
         self.assertEqual((kosovo.name, kosovo.numeric), ("Kosovo", ""))
         self.assertIsNone(by_country_numeric(""))
 
+    def test_country_details(self) -> None:
+        brazil = by_alpha2("BR")
+        self.assertEqual(brazil.capital, "Brasília")
+        self.assertEqual(brazil.region_name, "Americas")
+        self.assertEqual(brazil.subregion_name, "South America")
+        self.assertEqual(brazil.currencies, ("BRL",))
+        self.assertEqual(brazil.languages, ("pt",))
+        self.assertEqual(brazil.calling_codes, ("55",))
+        self.assertEqual(brazil.tld, ".br")
+        self.assertTrue(brazil.independent)
+        self.assertFalse(brazil.user_assigned)
+        self.assertTrue(by_alpha2("XK").user_assigned)
+        self.assertIsNone(by_alpha2("AQ").capital)
+
+    def test_currency_details(self) -> None:
+        real = by_currency_code("BRL")
+        self.assertEqual((real.symbol, real.minor_units), ("R$", 2))
+        self.assertEqual(real.countries, ("BR",))
+        self.assertEqual(by_currency_code("JPY").minor_units, 0)
+        self.assertIsNone(by_currency_code("XAU").symbol)
+
+    def test_countries_and_currencies_refer_to_each_other(self) -> None:
+        by_country = {(c.alpha2, code) for c in countries() for code in c.currencies}
+        by_currency = {(code, c.code) for c in currencies() for code in c.countries}
+        self.assertEqual(by_country, by_currency)
+
     def test_catalogs_are_sorted_and_versioned(self) -> None:
         self.assertEqual(len(countries()), 250)
         self.assertEqual(len(currencies()), 178)
@@ -77,6 +103,8 @@ class SubdivisionTests(unittest.TestCase):
     def test_name_lookup_ignores_diacritics_and_finds_alternate_names(self) -> None:
         self.assertEqual(subdivision.by_name("BR", "Sao Paulo").code, "BR-SP")
         self.assertEqual(subdivision.by_name("ES", "Cataluna").code, "ES-CT")
+        self.assertEqual(subdivision.by_name("TR", "KIRKLARELI").code, "TR-39")
+        self.assertEqual(subdivision.by_name("VN", "nam dinh").code, "VN-67")
         self.assertIsNone(subdivision.by_name("BR", "not a state"))
 
     def test_category_and_parent_queries(self) -> None:
