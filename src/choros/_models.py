@@ -1,6 +1,8 @@
 """Immutable records exposed by the Choros catalogs."""
 
 import datetime
+import math
+import zoneinfo
 from dataclasses import dataclass
 
 
@@ -12,6 +14,18 @@ class Coordinates:
     """Degrees north of the equator; negative values are south."""
     longitude: float
     """Degrees east of Greenwich; negative values are west."""
+
+    def distance_km(self, other: "Coordinates") -> float:
+        """Great-circle distance in kilometers using the WGS-84 Haversine formula."""
+        earth_radius_km = 6371.0088
+        lat1 = math.radians(self.latitude)
+        lat2 = math.radians(other.latitude)
+        dlat = math.radians(other.latitude - self.latitude)
+        dlon = math.radians(other.longitude - self.longitude)
+        sin_dlat = math.sin(dlat / 2.0)
+        sin_dlon = math.sin(dlon / 2.0)
+        a = min(1.0, sin_dlat * sin_dlat + math.cos(lat1) * math.cos(lat2) * sin_dlon * sin_dlon)
+        return 2.0 * earth_radius_km * math.asin(math.sqrt(a))
 
 
 @dataclass(frozen=True, slots=True)
@@ -115,3 +129,22 @@ class Holiday:
     note: str | None
     source: str
     status: str
+
+
+@dataclass(frozen=True, slots=True)
+class Zone:
+    """A canonical IANA Time Zone Database entry from ``zone1970.tab``."""
+
+    id: str
+    countries: tuple[str, ...]
+    coordinates: Coordinates
+    comment: str | None
+    aliases: tuple[str, ...]
+    windows: str | None
+
+    def to_zoneinfo(self) -> zoneinfo.ZoneInfo:
+        """Return the standard library :class:`zoneinfo.ZoneInfo` for this zone.
+
+        Requires system IANA time zone data or the ``tzdata`` package (notably on Windows).
+        """
+        return zoneinfo.ZoneInfo(self.id)
