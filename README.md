@@ -58,9 +58,13 @@ diacritics. A country matches its name, official name and aliases.
 Functions that find one record return it frozen, or `None` when nothing matches.
 
 - `Country` exposes `alpha2`, `alpha3`, `numeric`, `name`, `official_name`, `flag`,
-  `aliases`, `demonym`, `capital`, `region`, `region_name`, `subregion`,
-  `subregion_name`, `currencies`, `languages`, `calling_codes`, `tld`, `ioc`,
-  `fifa`, `vehicle_code`, `independent`, and `user_assigned`.
+  `aliases`, `demonym`, `capital`, `coordinates`, `region`, `region_name`,
+  `subregion`, `subregion_name`, `currencies`, `languages`, `calling_codes`, `tld`,
+  `ioc`, `fifa`, `vehicle_code`, `independent`, and `user_assigned`. `coordinates` is
+  a reference `latitude` and `longitude`: usually the city of the first IANA time zone listed
+  for the country. It is not the country's centre and can be far from the capital: for
+  Brazil it is the island of Fernando de Noronha. It is `None` for two uninhabited
+  territories without a time zone, `BV` and `HM`.
 - `Currency` exposes `code`, `numeric`, `name`, `symbol`, `minor_units`, and
   `countries`. `minor_units` follows Unicode CLDR where available, which can differ
   from ISO 4217: the Hungarian forint has 0, not 2.
@@ -93,8 +97,8 @@ generator, Python build tools, or network access.
 
 The Python package and the Rust crate cover the same country, currency and
 subdivision catalogs. The broader Go library is the parity target for future
-work, including country coordinates, historical codes, localized names, locale preferences, phone and address data,
-holidays, time zones, geography, groups, and travel information.
+work, including historical codes, localized names, locale preferences, phone and
+address data, holidays, time zones, geography, groups, and travel information.
 
 ## Licensing
 
