@@ -107,10 +107,10 @@ generator, Python build tools, or network access.
 
 ## Roadmap
 
-The Python package and the Rust crate cover the same country, currency and
-subdivision catalogs. The broader Go library is the parity target for future
-work, including historical codes, localized names, locale preferences, phone and
-address data, holidays, time zones, geography, groups, and travel information.
+The Python package and the Rust crate cover the same country, currency,
+subdivision, and holiday catalogs. The broader Go library is the parity target
+for future work, including historical codes, localized names, locale preferences,
+phone and address data, time zones, geography, groups, and travel information.
 
 ## Licensing
 
