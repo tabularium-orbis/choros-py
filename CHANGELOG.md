@@ -5,6 +5,9 @@ All notable changes to this package are documented in this file. Versions follow
 
 ## [Unreleased]
 
+### Added
+- The lazy-loaded `holidays` module (`choros.holidays`), with `Calendar`, `Holiday`, `HolidaySource`, and `NoCoverageError` across 47 countries and 113 subdivisions, verified against the Go conformance suite.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added
