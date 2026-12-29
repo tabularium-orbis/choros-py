@@ -143,5 +143,8 @@ class Zone:
     windows: str | None
 
     def to_zoneinfo(self) -> zoneinfo.ZoneInfo:
-        """Return the standard library :class:`zoneinfo.ZoneInfo` for this zone."""
+        """Return the standard library :class:`zoneinfo.ZoneInfo` for this zone.
+
+        Requires system IANA time zone data or the ``tzdata`` package (notably on Windows).
+        """
         return zoneinfo.ZoneInfo(self.id)

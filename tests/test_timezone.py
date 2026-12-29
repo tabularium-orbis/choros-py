@@ -4,6 +4,7 @@ import math
 import subprocess
 import sys
 import unittest
+import zoneinfo
 from pathlib import Path
 
 from choros import Coordinates, Zone, timezone
@@ -33,7 +34,6 @@ class TimezoneTest(unittest.TestCase):
         self.assertEqual(sp.id, "America/Sao_Paulo")
         self.assertIn("BR", sp.countries)
         self.assertEqual(sp.windows, "E. South America Standard Time")
-        self.assertEqual(sp.to_zoneinfo().key, "America/Sao_Paulo")
 
         self.assertTrue(timezone.is_valid("America/Sao_Paulo"))
         self.assertTrue(timezone.is_valid("UTC"))
@@ -63,6 +63,15 @@ class TimezoneTest(unittest.TestCase):
         self.assertEqual(timezone.from_windows("UTC"), "Etc/UTC")
         self.assertEqual(timezone.to_windows("Asia/Calcutta"), "India Standard Time")
         self.assertEqual(timezone.to_windows("etc/utc"), "UTC")
+
+    def test_to_zoneinfo(self) -> None:
+        sp = timezone.by_id("America/Sao_Paulo")
+        assert sp is not None
+        try:
+            zi = sp.to_zoneinfo()
+        except zoneinfo.ZoneInfoNotFoundError:
+            self.skipTest("system IANA tzdata unavailable (install tzdata on Windows)")
+        self.assertEqual(zi.key, "America/Sao_Paulo")
 
     def test_nearest_and_distance(self) -> None:
         sp = Coordinates(latitude=-23.5505, longitude=-46.6333)
