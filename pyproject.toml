@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "choros"
+version = "0.1.0"
+description = "Offline country, currency, and subdivision catalogs from pinned ISO data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0 AND LGPL-2.1-or-later"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*.txt"]
+authors = [{ name = "Tabularium Orbis" }]
+keywords = ["country", "currency", "subdivision", "iso-3166", "iso-3166-2", "iso-4217", "offline"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["choros"]
+
+[tool.setuptools.package-data]
+choros = ["py.typed"]
+
+[project.urls]
+Repository = "https://github.com/tabularium-orbis/choros-py"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["src/choros/_generated.py"]

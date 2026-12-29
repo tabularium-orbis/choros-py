@@ -1,0 +1,94 @@
+import unittest
+from dataclasses import FrozenInstanceError
+
+from choros import (
+    by_alpha2,
+    by_alpha3,
+    by_country_numeric,
+    by_currency_code,
+    by_currency_numeric,
+    countries,
+    currencies,
+    subdivision,
+)
+
+
+class CountryAndCurrencyTests(unittest.TestCase):
+    def test_country_code_lookups_are_case_insensitive(self) -> None:
+        self.assertEqual(by_alpha2("br").name, "Brazil")
+        self.assertEqual(by_alpha3("bra").alpha2, "BR")
+        self.assertEqual(by_country_numeric("076").alpha2, "BR")
+
+    def test_currency_code_lookups_are_case_insensitive(self) -> None:
+        self.assertEqual(by_currency_code("usd").name, "US Dollar")
+        self.assertEqual(by_currency_numeric("840").code, "USD")
+        self.assertEqual(by_currency_numeric("999").code, "XXX")
+
+    def test_unknown_codes_return_none(self) -> None:
+        self.assertIsNone(by_alpha2("ZZ"))
+        self.assertIsNone(by_alpha3("ZZZ"))
+        self.assertIsNone(by_country_numeric("999"))
+        self.assertIsNone(by_currency_code("ZZZ"))
+        self.assertIsNone(by_currency_numeric("000"))
+
+    def test_non_ascii_letters_do_not_match_codes(self) -> None:
+        # str.upper() turns these into SS, IN, SSD and SOS.
+        self.assertIsNone(by_alpha2("\u00df"))
+        self.assertIsNone(by_alpha2("\u0131n"))
+        self.assertIsNone(by_alpha3("\u00dfd"))
+        self.assertIsNone(by_currency_code("\u017fos"))
+        self.assertIsNone(subdivision.by_code("\u0131n-ap"))
+        self.assertEqual(subdivision.by_country("\u00df"), ())
+
+    def test_catalogs_are_immutable_tuples_of_frozen_records(self) -> None:
+        self.assertIsInstance(countries(), tuple)
+        self.assertIsInstance(currencies(), tuple)
+        brazil = by_alpha2("BR")
+        self.assertIsNotNone(brazil)
+        with self.assertRaises(FrozenInstanceError):
+            brazil.name = "Not Brazil"
+
+
+class SubdivisionTests(unittest.TestCase):
+    def test_code_and_country_lookups(self) -> None:
+        subdivision_record = subdivision.by_code(" br-sp ")
+        self.assertIsNotNone(subdivision_record)
+        self.assertEqual(subdivision_record.name, "São Paulo")
+        self.assertEqual(subdivision.country_for_code("br-sp"), "BR")
+        self.assertIsNone(subdivision.by_code("ZZ-XX"))
+        self.assertIsNone(subdivision.country_for_code("ZZ-XX"))
+        self.assertEqual(len(subdivision.by_country("br")), 27)
+
+    def test_name_lookup_ignores_diacritics_and_finds_alternate_names(self) -> None:
+        self.assertEqual(subdivision.by_name("BR", "Sao Paulo").code, "BR-SP")
+        self.assertEqual(subdivision.by_name("ES", "Cataluna").code, "ES-CT")
+        self.assertIsNone(subdivision.by_name("BR", "not a state"))
+
+    def test_category_and_parent_queries(self) -> None:
+        states = subdivision.by_category("BR", "state")
+        self.assertEqual(len(states), 26)
+        self.assertTrue(all(record.category == "State" for record in states))
+        self.assertIn("BR-SP", {record.code for record in states})
+
+        children = subdivision.children("az-nx")
+        self.assertEqual(
+            [record.code for record in children],
+            [
+                "AZ-BAB",
+                "AZ-CUL",
+                "AZ-KAN",
+                "AZ-NV",
+                "AZ-ORD",
+                "AZ-SAD",
+                "AZ-SAH",
+                "AZ-SAR",
+            ],
+        )
+        self.assertIn("AZ-NX", {record.code for record in subdivision.top_level("AZ")})
+
+    def test_catalog_contains_pinned_snapshot(self) -> None:
+        self.assertEqual(len(subdivision.all_subdivisions()), 5046)
+
+
+if __name__ == "__main__":
+    unittest.main()
