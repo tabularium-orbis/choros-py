@@ -67,9 +67,12 @@ assert sc.name == "Santa Catarina"
 - `choros.names`: `supported_locales()`, `country_entry()`, `country()`,
   `country_short()`, `region()`, `currency()`, `currency_symbol()`,
   `timezone_city()` and `native_country()` across 26 CLDR locales.
+- `choros.search`: `countries()`, `currencies()`, and `timezones()` for ranked,
+  typo-tolerant multilingual lookup with exact identifier, symbol, TLD, flag,
+  and calling-code precedence.
 
 `import choros` loads countries and currencies. The larger subdivision, holiday,
-timezone, and localized name tables load on first use.
+timezone, localized name, and search tables load on first use.
 
 Localized name lookups apply BCP 47 locale fallback, including script, region,
 CLDR parent locale, and Chinese script rules. Timezone city lookup resolves legacy

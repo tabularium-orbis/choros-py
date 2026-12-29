@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from choros import Coordinates, country, currency, holidays, names, subdivision, timezone
+from choros import Coordinates, country, currency, holidays, names, search, subdivision, timezone
 
 CASES = Path(__file__).resolve().parent.parent / "data" / "conformance.json"
 MODULES = {"country": country, "currency": currency, "subdivision": subdivision}
@@ -85,6 +85,12 @@ class ConformanceTest(unittest.TestCase):
                 elif module == "names":
                     got = getattr(names, function)(*case["args"])
                     self.assertEqual(got, case["want"])
+                elif module == "search":
+                    records = getattr(search, function)(*case["args"])
+                    attr = {"countries": "alpha2", "currencies": "code", "timezones": "id"}[
+                        function
+                    ]
+                    self.assertEqual([getattr(r, attr) for r in records], case["want"])
                 else:
                     got = getattr(MODULES[module], function)(*case["args"])
                     if isinstance(got, tuple):
