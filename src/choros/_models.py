@@ -3,15 +3,6 @@
 from dataclasses import dataclass
 
 
-def code_key(code: str) -> str:
-    """Trim and uppercase a code, leaving other letters unchanged so they match nothing.
-
-    ``str.upper`` maps some other letters to ASCII, such as "ß" to "SS".
-    """
-    code = code.strip()
-    return code.upper() if code.isascii() else code
-
-
 @dataclass(frozen=True, slots=True)
 class Country:
     """A country record from ISO 3166-1, or Kosovo under its user-assigned code ``XK``.

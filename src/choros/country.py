@@ -1,10 +1,14 @@
 """Country records from ISO 3166-1, plus Kosovo, and lookups.
 
-Lookups ignore surrounding space and ASCII letter case.
+Lookups ignore surrounding space and letter case. Name lookups also ignore Latin
+diacritics.
 """
 
+from functools import cache
+
 from ._generated import COUNTRIES
-from ._models import Country, code_key
+from ._models import Country
+from ._text import code_key, name_key
 
 _BY_ALPHA2 = {country.alpha2: country for country in COUNTRIES}
 _BY_ALPHA3 = {country.alpha3: country for country in COUNTRIES}
@@ -31,4 +35,19 @@ def by_numeric(code: str) -> Country | None:
     return _BY_NUMERIC.get(code.strip())
 
 
-__all__ = ["Country", "all", "by_alpha2", "by_alpha3", "by_numeric"]
+@cache
+def _by_name() -> dict[str, Country]:
+    return {
+        name_key(name): country
+        for country in COUNTRIES
+        for name in (country.name, country.official_name, *country.aliases)
+        if name
+    }
+
+
+def by_name(name: str) -> Country | None:
+    """Find a country by its name, official name or an alias, ignoring case and diacritics."""
+    return _by_name().get(name_key(name))
+
+
+__all__ = ["Country", "all", "by_alpha2", "by_alpha3", "by_name", "by_numeric"]
