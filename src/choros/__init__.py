@@ -1,4 +1,4 @@
-"""Offline country, currency, subdivision, holiday and timezone lookups from a pinned Choros data export."""
+"""Offline country, currency, subdivision, holiday, timezone, and name lookups from Choros data."""
 
 from importlib import import_module
 
@@ -23,6 +23,7 @@ __all__ = [
     "country",
     "currency",
     "holidays",
+    "names",
     "subdivision",
     "timezone",
 ]
@@ -30,6 +31,6 @@ __all__ = [
 
 def __getattr__(name: str) -> object:
     # Larger catalogs load on first use so `import choros` stays lightweight.
-    if name in ("holidays", "subdivision", "timezone"):
+    if name in ("holidays", "names", "subdivision", "timezone"):
         return import_module(f".{name}", __name__)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
