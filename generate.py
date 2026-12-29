@@ -39,6 +39,17 @@ def flag(alpha2: str) -> str:
     return "".join(chr(0x1F1E6 + ord(letter) - ord("A")) for letter in alpha2)
 
 
+def coordinates(record: dict) -> str:
+    """Write a position, checking that it is on the globe."""
+    latitude, longitude = float(record["latitude"]), float(record["longitude"])
+    if not (abs(latitude) <= 90 and abs(longitude) <= 180):
+        raise ValueError(f"invalid coordinates {record}")
+    # The export has no other mark for a country without a position.
+    if latitude == longitude == 0:
+        return "None"
+    return f"Coordinates(latitude={latitude!r}, longitude={longitude!r})"
+
+
 def generate() -> str:
     manifest = load_manifest()
     data_version = manifest["data_version"]
@@ -56,7 +67,7 @@ def generate() -> str:
         "# copyright (C) 2016 Dr. Tobias Quathamer;",
         "# Unicode-3.0 for Unicode CLDR data; Apache-2.0 for the rest.",
         "",
-        "from ._models import Country, Currency, Subdivision",
+        "from ._models import Coordinates, Country, Currency, Subdivision",
         "",
         f"DATA_VERSION = {data_version!r}",
         "",
@@ -75,6 +86,7 @@ def generate() -> str:
             f"aliases={tuple(country.get('aliases', ()))!r}, "
             f"demonym={country.get('demonym')!r}, "
             f"capital={country.get('capital')!r}, "
+            f"coordinates={coordinates(country['coordinates'])}, "
             f"region={country['region']!r}, "
             f"region_name={country['region_name']!r}, "
             f"subregion={country['subregion']!r}, "
