@@ -16,7 +16,7 @@ from ._generated_search import (
     TIMEZONE_COUNTRY_INDICES,
     TIMEZONE_LABELS,
 )
-from ._models import Country, Currency, Zone
+from ._models import Country, Currency, Group, Language, Script, Zone
 from ._text import rune_mask, words
 
 _NO_MATCH = 5
@@ -208,4 +208,87 @@ def timezones(query: str) -> tuple[Zone, ...]:
     return tuple(ZONES[idx] for _, _, idx in hits)
 
 
-__all__ = ["countries", "currencies", "timezones"]
+def languages(query: str) -> tuple[Language, ...]:
+    """Search ISO 639 languages by code (including aliases) or ranked multilingual text."""
+    raw = query.strip()
+    if not raw:
+        return ()
+    from . import locale as locale_mod
+    from ._generated_locales import LANGUAGES
+    from ._generated_search_locales import LANGUAGE_LABELS
+
+    if raw.isascii() and len(raw) in (2, 3):
+        hit = locale_mod.by_language(raw)
+        if hit is not None:
+            return (hit,)
+    q = words(raw)
+    if not q:
+        return ()
+    word = " " + q
+    length = len(q)
+    q_mask = rune_mask(q)
+    hits: list[tuple[int, int, int]] = []
+    for idx, labels in enumerate(LANGUAGE_LABELS):
+        r = _best_rank(q, word, length, q_mask, labels)
+        if r < _NO_MATCH:
+            hits.append((r, len(LANGUAGES[idx].code), idx))
+    hits.sort()
+    return tuple(LANGUAGES[idx] for _, _, idx in hits)
+
+
+def scripts(query: str) -> tuple[Script, ...]:
+    """Search ISO 15924 scripts by 4-letter code or ranked multilingual text."""
+    raw = query.strip()
+    if not raw:
+        return ()
+    from . import locale as locale_mod
+    from ._generated_locales import SCRIPTS
+    from ._generated_search_locales import SCRIPT_LABELS
+
+    if raw.isascii() and len(raw) == 4:
+        hit = locale_mod.by_script(raw)
+        if hit is not None:
+            return (hit,)
+    q = words(raw)
+    if not q:
+        return ()
+    word = " " + q
+    length = len(q)
+    q_mask = rune_mask(q)
+    hits: list[tuple[int, int]] = []
+    for idx, labels in enumerate(SCRIPT_LABELS):
+        r = _best_rank(q, word, length, q_mask, labels)
+        if r < _NO_MATCH:
+            hits.append((r, idx))
+    hits.sort()
+    return tuple(SCRIPTS[idx] for _, idx in hits)
+
+
+def groups(query: str) -> tuple[Group, ...]:
+    """Search geopolitical and economic groups by code, name, category, or localized labels."""
+    raw = query.strip()
+    if not raw:
+        return ()
+    from . import group as group_mod
+    from ._generated_groups import GROUPS
+    from ._generated_search_locales import GROUP_LABELS
+
+    hit = group_mod.by_code(raw)
+    if hit is not None:
+        return (hit,)
+    q = words(raw)
+    if not q:
+        return ()
+    word = " " + q
+    length = len(q)
+    q_mask = rune_mask(q)
+    hits: list[tuple[int, int]] = []
+    for idx, labels in enumerate(GROUP_LABELS):
+        r = _best_rank(q, word, length, q_mask, labels)
+        if r < _NO_MATCH:
+            hits.append((r, idx))
+    hits.sort()
+    return tuple(GROUPS[idx] for _, idx in hits)
+
+
+__all__ = ["countries", "currencies", "groups", "languages", "scripts", "timezones"]

@@ -65,14 +65,23 @@ assert sc.name == "Santa Catarina"
   `is_valid()`, and `Zone.to_zoneinfo()` across 312 canonical IANA zones, 237 legacy
   aliases, and 141 CLDR Windows mappings.
 - `choros.names`: `supported_locales()`, `country_entry()`, `country()`,
-  `country_short()`, `region()`, `currency()`, `currency_symbol()`,
-  `timezone_city()` and `native_country()` across 26 CLDR locales.
-- `choros.search`: `countries()`, `currencies()`, and `timezones()` for ranked,
-  typo-tolerant multilingual lookup with exact identifier, symbol, TLD, flag,
-  and calling-code precedence.
+  `country_short()`, `region()`, `group()`, `currency()`, `currency_symbol()`,
+  `language()`, `script()`, `timezone_city()`, `native_country()`, and
+  `native_language()` across 26 CLDR locales.
+- `choros.group`: `all()`, `by_code()`, `members()`, `member_countries()`,
+  `is_member()`, `by_country()`, and `by_category()` across 24 geopolitical,
+  economic, customs, military, and regional groupings.
+- `choros.locale`: `all_languages()`, `all_scripts()`, `by_language()`,
+  `by_script()`, `likely_script()`, `by_country()`, `spoken_in()`,
+  `official_in()`, `parse_bcp47()`, `parse_accept_language()`, and
+  `match_accept_language()`, plus `Tag.maximize()`, `Tag.minimize()`, and
+  `Tag.script_direction()`.
+- `choros.search`: `countries()`, `currencies()`, `timezones()`, `languages()`,
+  `scripts()`, and `groups()` for ranked, typo-tolerant multilingual lookup with
+  exact identifier, symbol, TLD, flag, and calling-code precedence.
 
 `import choros` loads countries and currencies. The larger subdivision, holiday,
-timezone, localized name, and search tables load on first use.
+timezone, group, locale, localized name, and search tables load on first use.
 
 Localized name lookups apply BCP 47 locale fallback, including script, region,
 CLDR parent locale, and Chinese script rules. Timezone city lookup resolves legacy

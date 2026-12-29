@@ -8,10 +8,14 @@ from . import timezone
 from ._generated_names import (
     COUNTRIES_BY_LOCALE,
     CURRENCIES_BY_LOCALE,
+    GROUPS_BY_LOCALE,
+    LANGUAGES_BY_LOCALE,
     LOCALE_ALIASES,
     NATIVE_COUNTRIES,
+    NATIVE_LANGUAGES,
     PARENT_LOCALES,
     REGIONS_BY_LOCALE,
+    SCRIPTS_BY_LOCALE,
     SUPPORTED_LOCALES,
     SYMBOLS_BY_LOCALE,
     TIMEZONE_CITIES_BY_LOCALE,
@@ -133,6 +137,11 @@ def region(code: str, locale: str) -> str | None:
     return _lookup(REGIONS_BY_LOCALE, code.strip(), locale)  # type: ignore[return-value]
 
 
+def group(code: str, locale: str) -> str | None:
+    """Return the localized display name for a geopolitical or economic group code."""
+    return _lookup(GROUPS_BY_LOCALE, _ascii_code(code), locale)  # type: ignore[return-value]
+
+
 def currency(code: str, locale: str) -> str | None:
     """Return the localized CLDR name for an ISO 4217 currency code."""
     key = _ascii_code(code)
@@ -143,6 +152,33 @@ def currency_symbol(code: str, locale: str) -> str | None:
     """Return the localized CLDR symbol for an ISO 4217 currency code."""
     key = _ascii_code(code)
     return _lookup(SYMBOLS_BY_LOCALE, key, locale)  # type: ignore[return-value]
+
+
+def language(code: str, locale_tag: str) -> str | None:
+    """Return the localized CLDR display name for an ISO 639 language code."""
+    value = _lookup(LANGUAGES_BY_LOCALE, code, locale_tag)
+    if isinstance(value, str):
+        return value
+    from . import locale as locale_mod
+
+    lang = locale_mod.by_language(code)
+    if lang is not None and lang.code != code:
+        return _lookup(LANGUAGES_BY_LOCALE, lang.code, locale_tag)  # type: ignore[return-value]
+    return None
+
+
+def script(code: str, locale_tag: str) -> str | None:
+    """Return the localized CLDR display name for an ISO 15924 script code."""
+    value = _lookup(SCRIPTS_BY_LOCALE, code, locale_tag)
+    if isinstance(value, str):
+        return value
+    trimmed = code.strip()
+    if not trimmed or not trimmed.isascii():
+        return None
+    norm = trimmed[0].upper() + trimmed[1:].lower()
+    if norm != code:
+        return _lookup(SCRIPTS_BY_LOCALE, norm, locale_tag)  # type: ignore[return-value]
+    return None
 
 
 def timezone_city(zone_id: str, locale: str) -> str | None:
@@ -167,6 +203,19 @@ def native_country(code: str) -> str | None:
     return NATIVE_COUNTRIES.get(_ascii_code(code))
 
 
+def native_language(code: str) -> str | None:
+    """Return a language's CLDR native endonym (resolving ISO 639-2/3 aliases)."""
+    hit = NATIVE_LANGUAGES.get(code)
+    if hit is not None:
+        return hit
+    from . import locale as locale_mod
+
+    lang = locale_mod.by_language(code)
+    if lang is not None and lang.code != code:
+        return NATIVE_LANGUAGES.get(lang.code)
+    return None
+
+
 __all__ = [
     "Entry",
     "country",
@@ -174,8 +223,12 @@ __all__ = [
     "country_short",
     "currency",
     "currency_symbol",
+    "group",
+    "language",
     "native_country",
+    "native_language",
     "region",
+    "script",
     "supported_locales",
     "timezone_city",
 ]
