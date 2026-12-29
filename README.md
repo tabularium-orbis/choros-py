@@ -10,9 +10,9 @@
 <h1 align="center">Choros for Python</h1>
 
 An experimental Python implementation of Choros's offline country, currency,
-and subdivision catalogs. It provides ISO 3166-1 country records, ISO 4217
-currency records, and ISO 3166-2 administrative subdivisions from a pinned
-Choros data export, with no runtime dependencies or network access.
+subdivision, and holiday catalogs. It provides ISO 3166-1 country records, ISO 4217
+currency records, ISO 3166-2 administrative subdivisions, and official holiday calendars
+from a pinned Choros data export, with no runtime dependencies or network access.
 
 ## Installation
 
@@ -54,9 +54,14 @@ assert sc.name == "Santa Catarina"
 - `choros.currency`: `by_code()`, `by_numeric()` and `by_name()`.
 - `choros.subdivision`: `by_code()`, `by_country()`, `by_name()`, `top_level()`,
   `children()`, `by_category()` and `country_for_code()`.
+- `choros.holidays`: `for_country()`, `for_subdivision()`, `calendar()`,
+  `supported_countries()`, `supported_subdivisions()`, `is_holiday()`, `holiday_on()`,
+  `next_holiday()`, `between()`, `is_business_day()`, `add_business_days()` and
+  `business_days_between()` across 47 countries and 113 subdivisions. Uncovered years
+  raise `NoCoverageError`.
 
-`import choros` loads countries and currencies. The larger subdivision table loads when
-`choros.subdivision` is first used.
+`import choros` loads countries and currencies. The larger subdivision and holiday
+tables load when `choros.subdivision` or `choros.holidays` is first used.
 
 Each module also has `all()`, which returns every record as a tuple sorted by code.
 Code lookups ignore surrounding space and ASCII letter case. Numeric codes are
