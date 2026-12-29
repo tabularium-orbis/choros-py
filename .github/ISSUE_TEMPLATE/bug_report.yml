@@ -1,0 +1,28 @@
+name: Bug Report
+description: Report a bug in choros-py
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened vs. what you expected?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Short Python snippet or test case reproducing the issue.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Environment
+      description: Python version (`python --version`) and installed choros version.
+      placeholder: "Python version, choros package version"
+    validations:
+      required: true
