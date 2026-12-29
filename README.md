@@ -50,6 +50,9 @@ PyPI yet.
 - `choros.subdivision`: `by_code()`, `by_country()`, `by_name()`, `top_level()`,
   `children()`, `by_category()` and `country_for_code()`.
 
+`import choros` loads countries and currencies. The larger subdivision table loads when
+`choros.subdivision` is first used.
+
 Each module also has `all()`, which returns every record as a tuple sorted by code.
 Code lookups ignore surrounding space and ASCII letter case. Numeric codes are
 three-digit strings, including leading zeroes. Name lookups ignore case and Latin
@@ -89,8 +92,8 @@ python3 generate.py
 Without a version, `scripts/update-data.sh` downloads the pinned release again
 and checks it. The generator itself works offline.
 
-`python3 generate.py --check` fails if the generated module is out of date. The
-module is checked in, so installing and using the package does not require the
+`python3 generate.py --check` fails if a generated module is out of date. The
+modules are checked in, so installing and using the package does not require the
 generator, Python build tools, or network access.
 
 ## Roadmap

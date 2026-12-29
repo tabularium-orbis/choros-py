@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import unittest
 from dataclasses import FrozenInstanceError
 
@@ -157,6 +159,15 @@ class SubdivisionTests(unittest.TestCase):
             ],
         )
         self.assertIn("AZ-NX", {record.code for record in subdivision.top_level("AZ")})
+
+    def test_subdivisions_load_on_first_use(self) -> None:
+        script = """
+import sys, choros
+assert not [name for name in sys.modules if "subdivision" in name]
+assert not hasattr(choros, "missing")
+assert choros.subdivision.by_code("BR-SP").name == "São Paulo"
+"""
+        subprocess.run([sys.executable, "-X", "utf8", "-c", script], check=True)
 
     def test_catalog_contains_pinned_snapshot(self) -> None:
         self.assertEqual(len(subdivision.all()), 5046)

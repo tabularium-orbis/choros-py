@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ._generated import SUBDIVISIONS
+from ._generated_subdivisions import SUBDIVISIONS
 from ._models import Subdivision
 from ._text import code_key, name_key
 
