@@ -29,6 +29,31 @@ class CountryAndCurrencyTests(unittest.TestCase):
         self.assertIsNone(currency.by_code("ZZZ"))
         self.assertIsNone(currency.by_numeric("000"))
 
+    def test_country_name_lookups(self) -> None:
+        for name, code in (
+            (" bRaZiL ", "BR"),
+            ("Federative Republic of Brazil", "BR"),
+            ("Czech Republic", "CZ"),
+            ("TURKIYE", "TR"),
+            ("Co\u0302te d\u2019Ivoire", "CI"),
+        ):
+            self.assertEqual(country.by_name(name).alpha2, code)
+        for name in ("", " ", "BR", "Atlantis"):
+            self.assertIsNone(country.by_name(name))
+        for record in country.all():
+            for name in (record.name, record.official_name, *record.aliases):
+                if name is not None:
+                    self.assertEqual(country.by_name(name), record)
+
+    def test_currency_name_lookups(self) -> None:
+        self.assertEqual(currency.by_name(" brazilian REAL ").code, "BRL")
+        self.assertEqual(currency.by_name("Bolivar Soberano").code, "VES")
+        for name in ("", " ", "BRL", "Galactic Credit"):
+            self.assertIsNone(currency.by_name(name))
+        for record in currency.all():
+            if record.code != "VED":
+                self.assertEqual(currency.by_name(record.name), record)
+
     def test_kosovo_has_no_numeric_code(self) -> None:
         kosovo = country.by_alpha3("XKX")
         self.assertEqual((kosovo.name, kosovo.numeric), ("Kosovo", ""))

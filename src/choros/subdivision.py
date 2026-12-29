@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-import unicodedata
-
 from ._generated import SUBDIVISIONS
-from ._models import Subdivision, code_key
+from ._models import Subdivision
+from ._text import code_key, name_key
 
 _BY_CODE = {subdivision.code: subdivision for subdivision in SUBDIVISIONS}
 _BY_COUNTRY: dict[str, tuple[Subdivision, ...]] = {}
@@ -17,35 +16,6 @@ for _subdivision in SUBDIVISIONS:
     if _subdivision.parent is not None:
         _BY_PARENT.setdefault(_subdivision.parent, ())
         _BY_PARENT[_subdivision.parent] += (_subdivision,)
-
-
-# Letters and apostrophes that NFKD leaves as they are.
-_PLAIN = str.maketrans(
-    {
-        "æ": "ae",
-        "ð": "d",
-        "ø": "o",
-        "þ": "th",
-        "đ": "d",
-        "ħ": "h",
-        "ı": "i",
-        "ĸ": "k",
-        "ŀ": "l",
-        "ł": "l",
-        "ŉ": "n",
-        "ŋ": "n",
-        "œ": "oe",
-        "ŧ": "t",
-        "\u2018": "'",
-        "\u2019": "'",
-        "\u02bc": "'",
-    }
-)
-
-
-def _name_key(value: str) -> str:
-    normalized = unicodedata.normalize("NFKD", value.casefold().strip()).translate(_PLAIN)
-    return "".join(char for char in normalized if not unicodedata.combining(char))
 
 
 def country_for_code(code: str) -> str | None:
@@ -70,25 +40,25 @@ def by_name(country: str, name: str) -> Subdivision | None:
     Exact names take precedence over bracketed alternate names and leading names
     before comma qualifiers, matching the Go package's lookup behavior.
     """
-    key = _name_key(name)
+    key = name_key(name)
     if not key:
         return None
     subdivisions = by_country(country)
 
     for subdivision in subdivisions:
-        if _name_key(subdivision.name) == key:
+        if name_key(subdivision.name) == key:
             return subdivision
 
     for subdivision in subdivisions:
         before, separator, rest = subdivision.name.partition("[")
         if separator:
-            if _name_key(before) == key:
+            if name_key(before) == key:
                 return subdivision
             alternate, closing, _ = rest.partition("]")
-            if closing and _name_key(alternate) == key:
+            if closing and name_key(alternate) == key:
                 return subdivision
         before_comma, comma, _ = subdivision.name.partition(",")
-        if comma and _name_key(before_comma) == key:
+        if comma and name_key(before_comma) == key:
             return subdivision
     return None
 
