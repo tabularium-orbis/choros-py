@@ -40,7 +40,7 @@ def by_code(code: str) -> Subdivision | None:
 
 
 def by_country(country: str) -> tuple[Subdivision, ...]:
-    """Return all subdivisions for a country code in source order."""
+    """Return all subdivisions for a country, sorted by code."""
     return _BY_COUNTRY.get(_code_key(country), ())
 
 
@@ -94,7 +94,7 @@ def by_category(country: str, category: str) -> tuple[Subdivision, ...]:
 
 
 def all_subdivisions() -> tuple[Subdivision, ...]:
-    """Return all ISO 3166-2 subdivision records in source order."""
+    """Return all ISO 3166-2 subdivision records, sorted by code."""
     return SUBDIVISIONS
 
 
