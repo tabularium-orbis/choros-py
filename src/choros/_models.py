@@ -13,7 +13,10 @@ def ascii_upper(code: str) -> str:
 
 @dataclass(frozen=True, slots=True)
 class Country:
-    """A country record from ISO 3166-1."""
+    """A country record from ISO 3166-1, or Kosovo under its user-assigned code ``XK``.
+
+    ``numeric`` is empty for Kosovo, which has no ISO numeric code.
+    """
 
     alpha2: str
     alpha3: str

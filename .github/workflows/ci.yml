@@ -23,6 +23,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Check data files against the pinned release
+        if: matrix.python-version == '3.15'
+        run: |
+          scripts/update-data.sh
+          git diff --exit-code
       - name: Check generated tables
         run: python generate.py --check
       - name: Check formatting and lint

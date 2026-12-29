@@ -1,22 +1,22 @@
-"""Offline country and currency lookups from Choros's pinned ISO data."""
+"""Offline country and currency lookups from a pinned Choros data export."""
 
-from ._generated import COUNTRIES, CURRENCIES
+from ._generated import COUNTRIES, CURRENCIES, DATA_VERSION
 from ._models import Country, Currency, ascii_upper
 
 _BY_ALPHA2 = {country.alpha2: country for country in COUNTRIES}
 _BY_ALPHA3 = {country.alpha3: country for country in COUNTRIES}
-_BY_COUNTRY_NUMERIC = {country.numeric: country for country in COUNTRIES}
+_BY_COUNTRY_NUMERIC = {country.numeric: country for country in COUNTRIES if country.numeric}
 _BY_CURRENCY_CODE = {currency.code: currency for currency in CURRENCIES}
 _BY_CURRENCY_NUMERIC = {currency.numeric: currency for currency in CURRENCIES}
 
 
 def countries() -> tuple[Country, ...]:
-    """Return all country records in the source order."""
+    """Return all country records, sorted by two-letter code."""
     return COUNTRIES
 
 
 def currencies() -> tuple[Currency, ...]:
-    """Return all currency records in the source order."""
+    """Return all currency records, sorted by code."""
     return CURRENCIES
 
 
@@ -46,6 +46,7 @@ def by_currency_numeric(code: str) -> Currency | None:
 
 
 __all__ = [
+    "DATA_VERSION",
     "Country",
     "Currency",
     "by_alpha2",

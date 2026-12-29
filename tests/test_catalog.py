@@ -2,6 +2,7 @@ import unittest
 from dataclasses import FrozenInstanceError
 
 from choros import (
+    DATA_VERSION,
     by_alpha2,
     by_alpha3,
     by_country_numeric,
@@ -30,6 +31,20 @@ class CountryAndCurrencyTests(unittest.TestCase):
         self.assertIsNone(by_country_numeric("999"))
         self.assertIsNone(by_currency_code("ZZZ"))
         self.assertIsNone(by_currency_numeric("000"))
+
+    def test_kosovo_has_no_numeric_code(self) -> None:
+        kosovo = by_alpha3("XKX")
+        self.assertEqual((kosovo.name, kosovo.numeric), ("Kosovo", ""))
+        self.assertIsNone(by_country_numeric(""))
+
+    def test_catalogs_are_sorted_and_versioned(self) -> None:
+        self.assertEqual(len(countries()), 250)
+        self.assertEqual(len(currencies()), 178)
+        country_codes = [country.alpha2 for country in countries()]
+        currency_codes = [currency.code for currency in currencies()]
+        self.assertEqual(country_codes, sorted(country_codes))
+        self.assertEqual(currency_codes, sorted(currency_codes))
+        self.assertRegex(DATA_VERSION, r"^v1\.\d{8}\.\d+$")
 
     def test_non_ascii_letters_do_not_match_codes(self) -> None:
         # str.upper() turns these into SS, IN, SSD and SOS.
