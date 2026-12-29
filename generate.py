@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -292,12 +293,183 @@ def generate() -> dict[str, str]:
         mapping = {row["Key"]: row["Value"] for row in names_data[field]}
         names_lines.extend([f"{const}: dict[str, str] = {mapping!r}", ""])
 
+    text_spec = importlib.util.spec_from_file_location("_text", PACKAGE / "_text.py")
+    if text_spec is None or text_spec.loader is None:
+        raise RuntimeError("failed to load _text.py")
+    text_mod = importlib.util.module_from_spec(text_spec)
+    text_spec.loader.exec_module(text_mod)
+    fold_words = text_mod.words
+    fold_mask = text_mod.rune_mask
+
+    country_index_by_a2: dict[str, int] = {}
+    country_by_ioc: dict[str, int] = {}
+    country_by_fifa: dict[str, int] = {}
+    country_by_tld: dict[str, int] = {}
+    country_by_cc: dict[str, list[int]] = {}
+    country_label_sets: list[set[str]] = [set() for _ in countries]
+
+    def add_word(dst: set[str], raw: str | None) -> None:
+        if raw:
+            w = fold_words(raw)
+            if w:
+                dst.add(w)
+
+    for idx, c in enumerate(countries):
+        country_index_by_a2[c["alpha2"]] = idx
+        if c.get("ioc"):
+            country_by_ioc.setdefault(c["ioc"], idx)
+        if c.get("fifa"):
+            country_by_fifa.setdefault(c["fifa"], idx)
+        if c.get("tld"):
+            country_by_tld.setdefault(c["tld"].lower(), idx)
+        for cc in c.get("calling_codes", ()):
+            if cc:
+                country_by_cc.setdefault(cc, []).append(idx)
+        lbls = country_label_sets[idx]
+        add_word(lbls, c["name"])
+        add_word(lbls, c.get("official_name"))
+        add_word(lbls, c.get("demonym"))
+        for alias in c.get("aliases", ()):
+            add_word(lbls, alias)
+
+    for row in names_data["native_countries"]:
+        idx_opt = country_index_by_a2.get(row["Key"])
+        if idx_opt is not None:
+            add_word(country_label_sets[idx_opt], row["Value"])
+    for loc in names_data["countries"]:
+        for row in loc["Rows"]:
+            idx_opt = country_index_by_a2.get(row["Key"])
+            if idx_opt is not None:
+                val = row["Value"]
+                add_word(country_label_sets[idx_opt], val.get("Name"))
+                alt = val.get("Alt") or {}
+                add_word(country_label_sets[idx_opt], alt.get("Short"))
+                add_word(country_label_sets[idx_opt], alt.get("Variant"))
+
+    country_by_cc_frozen = {
+        cc: tuple(sorted(set(idxs))) for cc, idxs in sorted(country_by_cc.items())
+    }
+
+    cur_index_by_code: dict[str, int] = {}
+    cur_adoption: list[int] = []
+    cur_label_sets: list[set[str]] = [set() for _ in currencies]
+    cur_by_sym: dict[str, list[int]] = {}
+    cur_by_sym_lower: dict[str, list[int]] = {}
+
+    def add_sym(sym: str | None, idx: int) -> None:
+        if not sym:
+            return
+        exact_list = cur_by_sym.setdefault(sym, [])
+        if idx not in exact_list:
+            exact_list.append(idx)
+        low_list = cur_by_sym_lower.setdefault(sym.lower(), [])
+        if idx not in low_list:
+            low_list.append(idx)
+
+    for idx, cur in enumerate(currencies):
+        cur_index_by_code[cur["code"]] = idx
+        cur_adoption.append(len(cur.get("countries", ())))
+        add_word(cur_label_sets[idx], cur["name"])
+        add_sym(cur.get("symbol"), idx)
+
+    for loc in names_data["currencies"]:
+        for row in loc["Rows"]:
+            idx_opt = cur_index_by_code.get(row["Key"])
+            if idx_opt is not None:
+                add_word(cur_label_sets[idx_opt], row["Value"])
+    for loc in names_data["symbols"]:
+        for row in loc["Rows"]:
+            idx_opt = cur_index_by_code.get(row["Key"])
+            if idx_opt is not None:
+                add_sym(row["Value"], idx_opt)
+
+    cur_by_sym_frozen = {
+        sym: tuple(sorted(idxs, key=lambda i: (-cur_adoption[i], i)))
+        for sym, idxs in sorted(cur_by_sym.items())
+    }
+    cur_by_sym_lower_frozen = {
+        sym: tuple(sorted(idxs, key=lambda i: (-cur_adoption[i], i)))
+        for sym, idxs in sorted(cur_by_sym_lower.items())
+    }
+
+    zones = timezones_data["zones"]
+    tz_index_by_id: dict[str, int] = {}
+    tz_label_sets: list[set[str]] = [set() for _ in zones]
+    tz_country_indices: list[tuple[int, ...]] = []
+
+    def add_zone_labels(dst: set[str], zid: str) -> None:
+        add_word(dst, zid.replace("_", " "))
+        parts = zid.split("/")
+        if len(parts) >= 2:
+            add_word(dst, parts[-1].replace("_", " "))
+        if len(parts) >= 3:
+            add_word(dst, f"{parts[-2]} {parts[-1]}".replace("_", " "))
+
+    for idx, zone in enumerate(zones):
+        zid = zone["id"]
+        tz_index_by_id[zid] = idx
+        add_zone_labels(tz_label_sets[idx], zid)
+        for alias in zone.get("aliases", ()):
+            add_zone_labels(tz_label_sets[idx], alias)
+        add_word(tz_label_sets[idx], zone.get("comment"))
+        tz_country_indices.append(
+            tuple(
+                country_index_by_a2[cc]
+                for cc in zone.get("countries", ())
+                if cc in country_index_by_a2
+            )
+        )
+
+    for loc in names_data["timezone_cities"]:
+        for row in loc["Rows"]:
+            idx_opt = tz_index_by_id.get(row["Key"])
+            if idx_opt is not None:
+                add_word(tz_label_sets[idx_opt], row["Value"])
+
+    def encode_labels(sets: list[set[str]]) -> list[str]:
+        rows: list[str] = []
+        for s in sets:
+            entries = tuple((fold_mask(lbl), lbl) for lbl in sorted(s))
+            rows.append(f"    {entries!r},")
+        return rows
+
+    search_lines = [
+        "# @generated by python3 generate.py; do not edit.",
+        f"# Source data: Choros data export {data_version}.",
+        "# License: LGPL-2.1-or-later for iso-codes data, Unicode-3.0 for CLDR,",
+        "# Public domain for IANA tzdb, Apache-2.0 for the rest.",
+        "",
+        f"COUNTRY_BY_IOC: dict[str, int] = {dict(sorted(country_by_ioc.items()))!r}",
+        f"COUNTRY_BY_FIFA: dict[str, int] = {dict(sorted(country_by_fifa.items()))!r}",
+        f"COUNTRY_BY_TLD: dict[str, int] = {dict(sorted(country_by_tld.items()))!r}",
+        f"COUNTRY_BY_CALLING_CODE: dict[str, tuple[int, ...]] = {country_by_cc_frozen!r}",
+        "",
+        "COUNTRY_LABELS: tuple[tuple[tuple[int, str], ...], ...] = (",
+        *encode_labels(country_label_sets),
+        ")",
+        "",
+        f"CURRENCY_BY_SYMBOL: dict[str, tuple[int, ...]] = {cur_by_sym_frozen!r}",
+        f"CURRENCY_BY_SYMBOL_LOWER: dict[str, tuple[int, ...]] = {cur_by_sym_lower_frozen!r}",
+        "",
+        "CURRENCY_LABELS: tuple[tuple[tuple[int, str], ...], ...] = (",
+        *encode_labels(cur_label_sets),
+        ")",
+        "",
+        "TIMEZONE_LABELS: tuple[tuple[tuple[int, str], ...], ...] = (",
+        *encode_labels(tz_label_sets),
+        ")",
+        "",
+        f"TIMEZONE_COUNTRY_INDICES: tuple[tuple[int, ...], ...] = {tuple(tz_country_indices)!r}",
+        "",
+    ]
+
     return {
         "_generated.py": "\n".join(lines),
         "_generated_subdivisions.py": "\n".join(subdivision_lines),
         "_generated_holidays.py": "\n".join(holiday_lines),
         "_generated_timezones.py": "\n".join(timezone_lines),
         "_generated_names.py": "\n".join(names_lines),
+        "_generated_search.py": "\n".join(search_lines),
     }
 
 
