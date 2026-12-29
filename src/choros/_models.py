@@ -148,3 +148,112 @@ class Zone:
         Requires system IANA time zone data or the ``tzdata`` package (notably on Windows).
         """
         return zoneinfo.ZoneInfo(self.id)
+
+
+@dataclass(frozen=True, slots=True)
+class Group:
+    """A geopolitical, economic, customs, military, or regional country grouping."""
+
+    code: str
+    name: str
+    category: str
+    members: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class CountryLanguage:
+    """Speaker share and official status of a language within a country."""
+
+    language: str
+    population_percent: float
+    status: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class Language:
+    """An ISO 639-1/2/3 language record."""
+
+    code: str
+    alpha2: str | None
+    alpha3: str | None
+    name: str
+    scope: str | None
+    type: str | None
+    countries: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Script:
+    """An ISO 15924 writing script record."""
+
+    code: str
+    numeric: str
+    name: str
+    direction: str
+
+    @property
+    def is_rtl(self) -> bool:
+        """Return whether the script is written right-to-left."""
+        return self.direction == "RTL"
+
+
+@dataclass(frozen=True, slots=True)
+class Tag:
+    """A parsed BCP 47 language tag (e.g. ``pt-Latn-BR`` or ``es-419``)."""
+
+    language: str = ""
+    script: str | None = None
+    region: str | None = None
+    region_m49: str | None = None
+    variants: tuple[str, ...] = ()
+
+    def __str__(self) -> str:
+        parts: list[str] = []
+        if self.language:
+            parts.append(self.language.lower() if self.language.isascii() else self.language)
+        if self.script:
+            sc = self.script
+            if len(sc) == 4 and sc.isascii():
+                sc = sc[0].upper() + sc[1:].lower()
+            parts.append(sc)
+        if self.region:
+            parts.append(self.region.upper() if self.region.isascii() else self.region)
+        elif self.region_m49:
+            parts.append(self.region_m49)
+        for v in self.variants:
+            if v:
+                parts.append(v.lower() if v.isascii() else v)
+        return "-".join(parts)
+
+    def is_valid(self) -> bool:
+        from . import locale
+
+        return locale._tag_is_valid(self)
+
+    def maximize(self) -> "Tag":
+        from . import locale
+
+        return locale._tag_maximize(self)
+
+    def minimize(self) -> "Tag":
+        from . import locale
+
+        return locale._tag_minimize(self)
+
+    def script_direction(self) -> str:
+        from . import locale
+
+        return locale._tag_script_direction(self)
+
+    @property
+    def is_rtl(self) -> bool:
+        return self.script_direction() == "RTL"
+
+
+@dataclass(frozen=True, slots=True)
+class WeightedTag:
+    """A weighted entry parsed from an HTTP ``Accept-Language`` header."""
+
+    tag: Tag | None
+    quality: float
+    wildcard: bool = False
