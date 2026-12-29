@@ -5,6 +5,15 @@ All notable changes to this package are documented in this file. Versions follow
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-29
+
+### Added
+
+- The lazy-loaded `group` module (`choros.group`) covering 24 geopolitical, economic, customs, military, and regional groupings.
+- The lazy-loaded `locale` module (`choros.locale`) covering 7,989 ISO 639 languages, 226 ISO 15924 scripts, CLDR speaker demographics, BCP 47 parsing, UTS #35 `maximize`/`minimize`, and RFC 9110 `Accept-Language` negotiation.
+- Extended `choros.names` with `group()`, `language()`, `script()`, and `native_language()`, and extended `choros.search` with `languages()`, `scripts()`, and `groups()`.
+- Updated bundled data export to `v1.20261229.4`, including 390 new conformance cases (3,737 total across 62 functions).
+
 ## [0.5.0] - 2026-12-29
 
 ### Added
