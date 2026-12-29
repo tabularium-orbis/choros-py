@@ -26,6 +26,10 @@ assert brazil.numeric == "076"
 assert brazil.capital == "Brasília"
 assert brazil.calling_codes == ("55",)
 
+ivory_coast = country.by_name("Cote d'Ivoire")
+assert ivory_coast is not None
+assert ivory_coast.alpha2 == "CI"
+
 usd = currency.by_code("usd")
 assert usd is not None
 assert usd.name == "US Dollar"
@@ -41,14 +45,15 @@ PyPI yet.
 
 ## API
 
-- `choros.country`: `by_alpha2()`, `by_alpha3()` and `by_numeric()`.
-- `choros.currency`: `by_code()` and `by_numeric()`.
+- `choros.country`: `by_alpha2()`, `by_alpha3()`, `by_numeric()` and `by_name()`.
+- `choros.currency`: `by_code()`, `by_numeric()` and `by_name()`.
 - `choros.subdivision`: `by_code()`, `by_country()`, `by_name()`, `top_level()`,
   `children()`, `by_category()` and `country_for_code()`.
 
 Each module also has `all()`, which returns every record as a tuple sorted by code.
 Code lookups ignore surrounding space and ASCII letter case. Numeric codes are
-three-digit strings, including leading zeroes.
+three-digit strings, including leading zeroes. Name lookups ignore case and Latin
+diacritics. A country matches its name, official name and aliases.
 
 Functions that find one record return it frozen, or `None` when nothing matches.
 
