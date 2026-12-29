@@ -5,7 +5,7 @@ from __future__ import annotations
 import unicodedata
 
 from ._generated import SUBDIVISIONS
-from ._models import Subdivision, ascii_upper
+from ._models import Subdivision, code_key
 
 _BY_CODE = {subdivision.code: subdivision for subdivision in SUBDIVISIONS}
 _BY_COUNTRY: dict[str, tuple[Subdivision, ...]] = {}
@@ -17,10 +17,6 @@ for _subdivision in SUBDIVISIONS:
     if _subdivision.parent is not None:
         _BY_PARENT.setdefault(_subdivision.parent, ())
         _BY_PARENT[_subdivision.parent] += (_subdivision,)
-
-
-def _code_key(value: str) -> str:
-    return ascii_upper(value.strip())
 
 
 # Letters and apostrophes that NFKD leaves as they are.
@@ -54,18 +50,18 @@ def _name_key(value: str) -> str:
 
 def country_for_code(code: str) -> str | None:
     """Return the alpha-2 country prefix for a recognized subdivision code."""
-    record = _BY_CODE.get(_code_key(code))
+    record = _BY_CODE.get(code_key(code))
     return record.country if record is not None else None
 
 
 def by_code(code: str) -> Subdivision | None:
     """Find a subdivision by ISO 3166-2 code, ignoring surrounding space and case."""
-    return _BY_CODE.get(_code_key(code))
+    return _BY_CODE.get(code_key(code))
 
 
 def by_country(country: str) -> tuple[Subdivision, ...]:
     """Return all subdivisions for a country, sorted by code."""
-    return _BY_COUNTRY.get(_code_key(country), ())
+    return _BY_COUNTRY.get(code_key(country), ())
 
 
 def by_name(country: str, name: str) -> Subdivision | None:
@@ -104,7 +100,7 @@ def top_level(country: str) -> tuple[Subdivision, ...]:
 
 def children(parent: str) -> tuple[Subdivision, ...]:
     """Return direct child subdivisions of an ISO 3166-2 code."""
-    return _BY_PARENT.get(_code_key(parent), ())
+    return _BY_PARENT.get(code_key(parent), ())
 
 
 def by_category(country: str, category: str) -> tuple[Subdivision, ...]:
@@ -117,14 +113,14 @@ def by_category(country: str, category: str) -> tuple[Subdivision, ...]:
     )
 
 
-def all_subdivisions() -> tuple[Subdivision, ...]:
+def all() -> tuple[Subdivision, ...]:
     """Return all ISO 3166-2 subdivision records, sorted by code."""
     return SUBDIVISIONS
 
 
 __all__ = [
     "Subdivision",
-    "all_subdivisions",
+    "all",
     "by_category",
     "by_code",
     "by_country",

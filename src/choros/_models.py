@@ -3,11 +3,12 @@
 from dataclasses import dataclass
 
 
-def ascii_upper(code: str) -> str:
-    """Uppercase a code, leaving non-ASCII input unchanged so it matches nothing.
+def code_key(code: str) -> str:
+    """Trim and uppercase a code, leaving other letters unchanged so they match nothing.
 
     ``str.upper`` maps some other letters to ASCII, such as "ß" to "SS".
     """
+    code = code.strip()
     return code.upper() if code.isascii() else code
 
 
