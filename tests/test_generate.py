@@ -37,6 +37,15 @@ class GenerateTest(unittest.TestCase):
     def test_flag(self) -> None:
         self.assertEqual(generate.flag("BR"), "🇧🇷")
 
+    def test_coordinates_are_checked(self) -> None:
+        self.assertEqual(
+            generate.coordinates({"latitude": 42, "longitude": -20.5}),
+            "Coordinates(latitude=42.0, longitude=-20.5)",
+        )
+        self.assertEqual(generate.coordinates({"latitude": 0, "longitude": 0}), "None")
+        with self.assertRaises(ValueError):
+            generate.coordinates({"latitude": 91, "longitude": 0})
+
 
 if __name__ == "__main__":
     unittest.main()

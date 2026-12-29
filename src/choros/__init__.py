@@ -2,10 +2,11 @@
 
 from . import country, currency
 from ._generated import DATA_VERSION
-from ._models import Country, Currency
+from ._models import Coordinates, Country, Currency
 
 __all__ = [
     "DATA_VERSION",
+    "Coordinates",
     "Country",
     "Currency",
     "country",
