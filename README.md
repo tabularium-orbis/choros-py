@@ -11,8 +11,8 @@
 
 An experimental Python implementation of Choros's offline country, currency,
 and subdivision catalogs. It provides ISO 3166-1 country records, ISO 4217
-currency records, and ISO 3166-2 administrative subdivisions from pinned
-`iso-codes` snapshots, with no runtime dependencies or network access.
+currency records, and ISO 3166-2 administrative subdivisions from a pinned
+Choros data export, with no runtime dependencies or network access.
 
 ## Quick start
 
@@ -38,7 +38,7 @@ PyPI yet.
 
 ## API
 
-- `countries()` and `currencies()` return immutable tuples in source order.
+- `countries()` and `currencies()` return immutable tuples sorted by code.
 - `by_alpha2()` and `by_alpha3()` look up country codes without regard to ASCII
   letter case.
 - `by_country_numeric()` looks up the exact three-digit code, preserving
@@ -55,19 +55,28 @@ Lookup functions return a frozen record or `None` when no record matches.
 `flag`. `Currency` exposes `code`, `numeric`, and `name`. `Subdivision` exposes
 `code`, `country`, `name`, `category`, and `parent`.
 
+Countries cover ISO 3166-1 plus Kosovo, under its user-assigned code `XK`. Kosovo
+has no ISO numeric code, so its `numeric` is empty. `DATA_VERSION` is the Choros
+release that the data comes from.
+
 ## Data generation
 
-The generated catalog is built from the pinned ISO JSON snapshots in `data/`.
-`data/MANIFEST.json` records the upstream commit, source URLs, and SHA-256
-checksums. From the repository root, run:
+The files in `data/` come from a [Choros](https://github.com/tabularium-orbis/choros)
+release. `data/choros-data.sha256` pins the release archive by checksum, and
+`data/manifest.json` records the checksum of each file and the upstream sources.
+To move to another release and rebuild the tables, run from the repository root:
 
 ```sh
+scripts/update-data.sh v1.20261228.2
 python3 generate.py
-python3 generate.py --check
 ```
 
-The generated module is checked in, so installing and using the package does
-not require the generator, Python build tools, or network access.
+Without a version, `scripts/update-data.sh` downloads the pinned release again
+and checks it. The generator itself works offline.
+
+`python3 generate.py --check` fails if the generated module is out of date. The
+module is checked in, so installing and using the package does not require the
+generator, Python build tools, or network access.
 
 ## Roadmap
 
@@ -79,7 +88,9 @@ holidays, time zones, geography, groups, and travel information.
 
 ## Licensing
 
-Choros-authored Python code is licensed under Apache-2.0. The bundled ISO snapshots and the
-generated country, currency, and subdivision tables derive from `iso-codes`
-and are licensed under LGPL-2.1-or-later. See `LICENSES/` and
-`data/MANIFEST.json` for license and provenance details.
+Choros-authored Python code and data are licensed under Apache-2.0. The
+generated country, currency, and subdivision tables derive from `iso-codes` and
+are licensed under LGPL-2.1-or-later. The export files in `data/` also contain
+Unicode CLDR data under Unicode-3.0. The package metadata declares all three licenses. See
+`LICENSES/`, `data/data-licenses.md` and `data/manifest.json` for license and
+provenance details.
