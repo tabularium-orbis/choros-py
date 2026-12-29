@@ -10,9 +10,10 @@
 <h1 align="center">Choros for Python</h1>
 
 An experimental Python implementation of Choros's offline country, currency,
-subdivision, and holiday catalogs. It provides ISO 3166-1 country records, ISO 4217
-currency records, ISO 3166-2 administrative subdivisions, and official holiday calendars
-from a pinned Choros data export, with no runtime dependencies or network access.
+subdivision, holiday, and timezone catalogs. It provides ISO 3166-1 country records,
+ISO 4217 currency records, ISO 3166-2 administrative subdivisions, official holiday
+calendars, and IANA/Windows timezone mappings from a pinned Choros data export, with
+no runtime dependencies or network access.
 
 ## Installation
 
@@ -59,9 +60,13 @@ assert sc.name == "Santa Catarina"
   `next_holiday()`, `between()`, `is_business_day()`, `add_business_days()` and
   `business_days_between()` across 47 countries and 113 subdivisions. Uncovered years
   raise `NoCoverageError`.
+- `choros.timezone`: `by_id()`, `canonical()`, `resolve()`, `is_alias()`, `aliases()`,
+  `by_country()`, `countries_for()`, `from_windows()`, `to_windows()`, `nearest()`,
+  `is_valid()`, and `Zone.to_zoneinfo()` across 312 canonical IANA zones, 237 legacy
+  aliases, and 141 CLDR Windows mappings.
 
-`import choros` loads countries and currencies. The larger subdivision and holiday
-tables load when `choros.subdivision` or `choros.holidays` is first used.
+`import choros` loads countries and currencies. The larger subdivision, holiday, and
+timezone tables load on first use.
 
 Each module also has `all()`, which returns every record as a tuple sorted by code.
 Code lookups ignore surrounding space and ASCII letter case. Numeric codes are
@@ -108,9 +113,9 @@ generator, Python build tools, or network access.
 ## Roadmap
 
 The Python package and the Rust crate cover the same country, currency,
-subdivision, and holiday catalogs. The broader Go library is the parity target
-for future work, including historical codes, localized names, locale preferences,
-phone and address data, time zones, geography, groups, and travel information.
+subdivision, holiday, and timezone catalogs. The broader Go library is the parity
+target for future work, including historical codes, localized names, locale
+preferences, phone and address data, geography, groups, and travel information.
 
 ## Licensing
 

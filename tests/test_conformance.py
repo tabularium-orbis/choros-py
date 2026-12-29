@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from choros import country, currency, holidays, subdivision
+from choros import Coordinates, country, currency, holidays, subdivision, timezone
 
 CASES = Path(__file__).resolve().parent.parent / "data" / "conformance.json"
 MODULES = {"country": country, "currency": currency, "subdivision": subdivision}
@@ -40,6 +40,34 @@ def _call_holiday(function: str, args: list[Any]) -> tuple[Any, str | None]:
     raise AssertionError(f"unhandled holiday function {function}")
 
 
+def _call_timezone(function: str, args: list[Any]) -> Any:
+    if function == "by_id":
+        z = timezone.by_id(str(args[0]))
+        return z.id if z is not None else None
+    if function == "canonical":
+        return timezone.canonical(str(args[0]))
+    if function == "resolve":
+        z = timezone.resolve(str(args[0]))
+        return z.id if z is not None else None
+    if function == "is_alias":
+        return timezone.is_alias(str(args[0]))
+    if function == "aliases":
+        return list(timezone.aliases(str(args[0])))
+    if function == "countries_for":
+        return list(timezone.countries_for(str(args[0])))
+    if function == "by_country":
+        return [z.id for z in timezone.by_country(str(args[0]))]
+    if function == "from_windows":
+        territory = str(args[1]) if len(args) > 1 else None
+        return timezone.from_windows(str(args[0]), territory)
+    if function == "to_windows":
+        return timezone.to_windows(str(args[0]))
+    if function == "nearest":
+        res = timezone.nearest(Coordinates(latitude=float(args[0]), longitude=float(args[1])))
+        return res[0].id if res is not None else None
+    raise AssertionError(f"unhandled timezone function {function}")
+
+
 class ConformanceTest(unittest.TestCase):
     def test_lookups_and_holidays_match_the_go_library(self) -> None:
         checked = 0
@@ -52,6 +80,8 @@ class ConformanceTest(unittest.TestCase):
                     self.assertEqual(got_error, want_error)
                     if want_error is None:
                         self.assertEqual(got, case["want"])
+                elif module == "timezone":
+                    self.assertEqual(_call_timezone(function, case["args"]), case["want"])
                 else:
                     got = getattr(MODULES[module], function)(*case["args"])
                     if isinstance(got, tuple):
@@ -60,7 +90,7 @@ class ConformanceTest(unittest.TestCase):
                         got = getattr(got, CODES[module])
                     self.assertEqual(got, case["want"])
             checked += 1
-        self.assertGreater(checked, 2900)
+        self.assertGreater(checked, 3000)
 
 
 if __name__ == "__main__":

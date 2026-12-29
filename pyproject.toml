@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "choros"
 version = "0.2.0"
-description = "Offline country, currency, subdivision, and holiday catalogs from a pinned Choros data export"
+description = "Offline country, currency, subdivision, holiday, and timezone catalogs from a pinned Choros data export"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0 AND LGPL-2.1-or-later AND Unicode-3.0"
