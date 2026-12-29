@@ -1,44 +1,41 @@
 import unittest
 from dataclasses import FrozenInstanceError
 
-from choros import (
-    DATA_VERSION,
-    by_alpha2,
-    by_alpha3,
-    by_country_numeric,
-    by_currency_code,
-    by_currency_numeric,
-    countries,
-    currencies,
-    subdivision,
-)
+from choros import DATA_VERSION, country, currency, subdivision
 
 
 class CountryAndCurrencyTests(unittest.TestCase):
     def test_country_code_lookups_are_case_insensitive(self) -> None:
-        self.assertEqual(by_alpha2("br").name, "Brazil")
-        self.assertEqual(by_alpha3("bra").alpha2, "BR")
-        self.assertEqual(by_country_numeric("076").alpha2, "BR")
+        self.assertEqual(country.by_alpha2("br").name, "Brazil")
+        self.assertEqual(country.by_alpha3("bra").alpha2, "BR")
+        self.assertEqual(country.by_numeric("076").alpha2, "BR")
+
+    def test_code_lookups_ignore_surrounding_space(self) -> None:
+        self.assertEqual(country.by_alpha2(" br\t").alpha2, "BR")
+        self.assertEqual(country.by_alpha3(" BRA ").alpha2, "BR")
+        self.assertEqual(country.by_numeric(" 076 ").alpha2, "BR")
+        self.assertEqual(currency.by_code(" usd\t").code, "USD")
+        self.assertEqual(currency.by_numeric(" 840 ").code, "USD")
 
     def test_currency_code_lookups_are_case_insensitive(self) -> None:
-        self.assertEqual(by_currency_code("usd").name, "US Dollar")
-        self.assertEqual(by_currency_numeric("840").code, "USD")
-        self.assertEqual(by_currency_numeric("999").code, "XXX")
+        self.assertEqual(currency.by_code("usd").name, "US Dollar")
+        self.assertEqual(currency.by_numeric("840").code, "USD")
+        self.assertEqual(currency.by_numeric("999").code, "XXX")
 
     def test_unknown_codes_return_none(self) -> None:
-        self.assertIsNone(by_alpha2("ZZ"))
-        self.assertIsNone(by_alpha3("ZZZ"))
-        self.assertIsNone(by_country_numeric("999"))
-        self.assertIsNone(by_currency_code("ZZZ"))
-        self.assertIsNone(by_currency_numeric("000"))
+        self.assertIsNone(country.by_alpha2("ZZ"))
+        self.assertIsNone(country.by_alpha3("ZZZ"))
+        self.assertIsNone(country.by_numeric("999"))
+        self.assertIsNone(currency.by_code("ZZZ"))
+        self.assertIsNone(currency.by_numeric("000"))
 
     def test_kosovo_has_no_numeric_code(self) -> None:
-        kosovo = by_alpha3("XKX")
+        kosovo = country.by_alpha3("XKX")
         self.assertEqual((kosovo.name, kosovo.numeric), ("Kosovo", ""))
-        self.assertIsNone(by_country_numeric(""))
+        self.assertIsNone(country.by_numeric(""))
 
     def test_country_details(self) -> None:
-        brazil = by_alpha2("BR")
+        brazil = country.by_alpha2("BR")
         self.assertEqual(brazil.capital, "Brasília")
         self.assertEqual(brazil.region_name, "Americas")
         self.assertEqual(brazil.subregion_name, "South America")
@@ -48,43 +45,43 @@ class CountryAndCurrencyTests(unittest.TestCase):
         self.assertEqual(brazil.tld, ".br")
         self.assertTrue(brazil.independent)
         self.assertFalse(brazil.user_assigned)
-        self.assertTrue(by_alpha2("XK").user_assigned)
-        self.assertIsNone(by_alpha2("AQ").capital)
+        self.assertTrue(country.by_alpha2("XK").user_assigned)
+        self.assertIsNone(country.by_alpha2("AQ").capital)
 
     def test_currency_details(self) -> None:
-        real = by_currency_code("BRL")
+        real = currency.by_code("BRL")
         self.assertEqual((real.symbol, real.minor_units), ("R$", 2))
         self.assertEqual(real.countries, ("BR",))
-        self.assertEqual(by_currency_code("JPY").minor_units, 0)
-        self.assertIsNone(by_currency_code("XAU").symbol)
+        self.assertEqual(currency.by_code("JPY").minor_units, 0)
+        self.assertIsNone(currency.by_code("XAU").symbol)
 
     def test_countries_and_currencies_refer_to_each_other(self) -> None:
-        by_country = {(c.alpha2, code) for c in countries() for code in c.currencies}
-        by_currency = {(code, c.code) for c in currencies() for code in c.countries}
+        by_country = {(c.alpha2, code) for c in country.all() for code in c.currencies}
+        by_currency = {(code, c.code) for c in currency.all() for code in c.countries}
         self.assertEqual(by_country, by_currency)
 
     def test_catalogs_are_sorted_and_versioned(self) -> None:
-        self.assertEqual(len(countries()), 250)
-        self.assertEqual(len(currencies()), 178)
-        country_codes = [country.alpha2 for country in countries()]
-        currency_codes = [currency.code for currency in currencies()]
+        self.assertEqual(len(country.all()), 250)
+        self.assertEqual(len(currency.all()), 178)
+        country_codes = [record.alpha2 for record in country.all()]
+        currency_codes = [record.code for record in currency.all()]
         self.assertEqual(country_codes, sorted(country_codes))
         self.assertEqual(currency_codes, sorted(currency_codes))
         self.assertRegex(DATA_VERSION, r"^v1\.\d{8}\.\d+$")
 
     def test_non_ascii_letters_do_not_match_codes(self) -> None:
         # str.upper() turns these into SS, IN, SSD and SOS.
-        self.assertIsNone(by_alpha2("\u00df"))
-        self.assertIsNone(by_alpha2("\u0131n"))
-        self.assertIsNone(by_alpha3("\u00dfd"))
-        self.assertIsNone(by_currency_code("\u017fos"))
+        self.assertIsNone(country.by_alpha2("\u00df"))
+        self.assertIsNone(country.by_alpha2("\u0131n"))
+        self.assertIsNone(country.by_alpha3("\u00dfd"))
+        self.assertIsNone(currency.by_code("\u017fos"))
         self.assertIsNone(subdivision.by_code("\u0131n-ap"))
         self.assertEqual(subdivision.by_country("\u00df"), ())
 
     def test_catalogs_are_immutable_tuples_of_frozen_records(self) -> None:
-        self.assertIsInstance(countries(), tuple)
-        self.assertIsInstance(currencies(), tuple)
-        brazil = by_alpha2("BR")
+        self.assertIsInstance(country.all(), tuple)
+        self.assertIsInstance(currency.all(), tuple)
+        brazil = country.by_alpha2("BR")
         self.assertIsNotNone(brazil)
         with self.assertRaises(FrozenInstanceError):
             brazil.name = "Not Brazil"
@@ -130,7 +127,7 @@ class SubdivisionTests(unittest.TestCase):
         self.assertIn("AZ-NX", {record.code for record in subdivision.top_level("AZ")})
 
     def test_catalog_contains_pinned_snapshot(self) -> None:
-        self.assertEqual(len(subdivision.all_subdivisions()), 5046)
+        self.assertEqual(len(subdivision.all()), 5046)
 
 
 if __name__ == "__main__":

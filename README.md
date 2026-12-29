@@ -17,16 +17,16 @@ Choros data export, with no runtime dependencies or network access.
 ## Quick start
 
 ```python
-from choros import by_alpha2, by_currency_code, subdivision
+from choros import country, currency, subdivision
 
-brazil = by_alpha2("br")
+brazil = country.by_alpha2("br")
 assert brazil is not None
 assert brazil.name == "Brazil"
 assert brazil.numeric == "076"
 assert brazil.capital == "Brasília"
 assert brazil.calling_codes == ("55",)
 
-usd = by_currency_code("usd")
+usd = currency.by_code("usd")
 assert usd is not None
 assert usd.name == "US Dollar"
 assert usd.minor_units == 2
@@ -41,19 +41,16 @@ PyPI yet.
 
 ## API
 
-- `countries()` and `currencies()` return immutable tuples sorted by code.
-- `by_alpha2()` and `by_alpha3()` look up country codes without regard to ASCII
-  letter case.
-- `by_country_numeric()` looks up the exact three-digit code, preserving
-  leading zeroes.
-- `by_currency_code()` looks up a currency code without regard to ASCII letter
-  case.
-- `by_currency_numeric()` looks up the exact three-digit code.
-- `choros.subdivision.by_code()` and `by_country()` find ISO 3166-2 records.
-- `choros.subdivision.by_name()`, `top_level()`, `children()`, and
-  `by_category()` provide subdivision queries.
+- `choros.country`: `by_alpha2()`, `by_alpha3()` and `by_numeric()`.
+- `choros.currency`: `by_code()` and `by_numeric()`.
+- `choros.subdivision`: `by_code()`, `by_country()`, `by_name()`, `top_level()`,
+  `children()`, `by_category()` and `country_for_code()`.
 
-Lookup functions return a frozen record or `None` when no record matches.
+Each module also has `all()`, which returns every record as a tuple sorted by code.
+Code lookups ignore surrounding space and ASCII letter case. Numeric codes are
+three-digit strings, including leading zeroes.
+
+Functions that find one record return it frozen, or `None` when nothing matches.
 
 - `Country` exposes `alpha2`, `alpha3`, `numeric`, `name`, `official_name`, `flag`,
   `aliases`, `demonym`, `capital`, `region`, `region_name`, `subregion`,
