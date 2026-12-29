@@ -38,4 +38,4 @@ Repository = "https://github.com/tabularium-orbis/choros-py"
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["src/choros/_generated.py"]
+extend-exclude = ["src/choros/_generated*.py"]
