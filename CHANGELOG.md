@@ -13,7 +13,7 @@ All notable changes to this package are documented in this file. Versions follow
 - Currency symbols, decimal places and the countries that use each currency.
 
 ### Changed
-- Data comes from the Choros data export `v1.20261228.2` instead of separate ISO snapshots. Countries are now sorted by two-letter code.
+- Data comes from the Choros data export `v1.20261228.3` instead of separate ISO snapshots. Countries are now sorted by two-letter code.
 
 ### Fixed
 - `subdivision.by_name()` ignores the diacritics in letters such as `ı`, `đ` and `ł`, so `nam dinh` finds `Nam Định`.
