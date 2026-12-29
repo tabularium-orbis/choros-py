@@ -31,11 +31,11 @@ class Country:
     demonym: str | None
     capital: str | None
     coordinates: Coordinates | None
-    """A reference position: usually the city of the first IANA time zone listed for it.
+    """Position of the country's primary time zone city (for Brazil it is São Paulo;
+    for Australia, Sydney; for Russia, Moscow).
 
-    It is not the country's centre and can be far from the capital: for Brazil it is
-    the island of Fernando de Noronha. ``None`` for the uninhabited Bouvet Island and
-    Heard Island and McDonald Islands, which have no time zone.
+    ``None`` for the uninhabited Bouvet Island and Heard Island and McDonald Islands,
+    which have no time zone.
     """
     region: str
     """UN M49 region code, such as ``019``."""

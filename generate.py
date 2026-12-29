@@ -39,12 +39,13 @@ def flag(alpha2: str) -> str:
     return "".join(chr(0x1F1E6 + ord(letter) - ord("A")) for letter in alpha2)
 
 
-def coordinates(record: dict) -> str:
+def coordinates(record: dict | None) -> str:
     """Write a position, checking that it is on the globe."""
+    if record is None:
+        return "None"
     latitude, longitude = float(record["latitude"]), float(record["longitude"])
     if not (abs(latitude) <= 90 and abs(longitude) <= 180):
         raise ValueError(f"invalid coordinates {record}")
-    # The export has no other mark for a country without a position.
     if latitude == longitude == 0:
         return "None"
     return f"Coordinates(latitude={latitude!r}, longitude={longitude!r})"
@@ -94,7 +95,7 @@ def generate() -> dict[str, str]:
             f"aliases={tuple(country.get('aliases', ()))!r}, "
             f"demonym={country.get('demonym')!r}, "
             f"capital={country.get('capital')!r}, "
-            f"coordinates={coordinates(country['coordinates'])}, "
+            f"coordinates={coordinates(country.get('coordinates'))}, "
             f"region={country['region']!r}, "
             f"region_name={country['region_name']!r}, "
             f"subregion={country['subregion']!r}, "

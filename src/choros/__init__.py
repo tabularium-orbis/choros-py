@@ -4,7 +4,7 @@ from importlib import import_module
 
 from . import country, currency
 from ._generated import DATA_VERSION
-from ._models import Coordinates, Country, Currency
+from ._models import Coordinates, Country, Currency, Subdivision
 
 # Type checkers treat this name as true. Importing it from typing would slow the import.
 TYPE_CHECKING = False
@@ -16,6 +16,7 @@ __all__ = [
     "Coordinates",
     "Country",
     "Currency",
+    "Subdivision",
     "country",
     "currency",
     "subdivision",

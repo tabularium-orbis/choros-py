@@ -7,7 +7,7 @@
   </a>
 </p>
 
-# Choros for Python
+<h1 align="center">Choros for Python</h1>
 
 An experimental Python implementation of Choros's offline country, currency,
 and subdivision catalogs. It provides ISO 3166-1 country records, ISO 4217
@@ -64,9 +64,8 @@ Functions that find one record return it frozen, or `None` when nothing matches.
   `aliases`, `demonym`, `capital`, `coordinates`, `region`, `region_name`,
   `subregion`, `subregion_name`, `currencies`, `languages`, `calling_codes`, `tld`,
   `ioc`, `fifa`, `vehicle_code`, `independent`, and `user_assigned`. `coordinates` is
-  a reference `latitude` and `longitude`: usually the city of the first IANA time zone listed
-  for the country. It is not the country's centre and can be far from the capital: for
-  Brazil it is the island of Fernando de Noronha. It is `None` for two uninhabited
+  the position of the country's primary time zone city (for Brazil it is São Paulo;
+  for Australia, Sydney; for Russia, Moscow). It is `None` for two uninhabited
   territories without a time zone, `BV` and `HM`.
 - `Currency` exposes `code`, `numeric`, `name`, `symbol`, `minor_units`, and
   `countries`. `minor_units` follows Unicode CLDR where available, which can differ
@@ -85,7 +84,7 @@ release. `data/choros-data.sha256` pins the release archive by checksum, and
 To move to another release and rebuild the tables, run from the repository root:
 
 ```sh
-scripts/update-data.sh v1.20261228.3
+scripts/update-data.sh v1.20261229.0
 python3 generate.py
 ```
 
