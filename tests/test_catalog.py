@@ -132,9 +132,12 @@ class SubdivisionTests(unittest.TestCase):
         self.assertIsNone(subdivision.by_name("BR", "not a state"))
 
     def test_countries_have_coordinates(self) -> None:
-        argentina = country.by_alpha2("AR").coordinates
-        self.assertAlmostEqual(argentina.latitude, -34.6, delta=0.1)
-        self.assertAlmostEqual(argentina.longitude, -58.45, delta=0.1)
+        brazil = country.by_alpha2("BR").coordinates
+        self.assertAlmostEqual(brazil.latitude, -23.5333, delta=0.1)
+        self.assertAlmostEqual(brazil.longitude, -46.6167, delta=0.1)
+        australia = country.by_alpha2("AU").coordinates
+        self.assertAlmostEqual(australia.latitude, -33.8667, delta=0.1)
+        self.assertAlmostEqual(australia.longitude, 151.2167, delta=0.1)
         without = [record.alpha2 for record in country.all() if record.coordinates is None]
         self.assertEqual(without, ["BV", "HM"])
 

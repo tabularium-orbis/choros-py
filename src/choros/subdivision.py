@@ -7,15 +7,21 @@ from ._models import Subdivision
 from ._text import code_key, name_key
 
 _BY_CODE = {subdivision.code: subdivision for subdivision in SUBDIVISIONS}
-_BY_COUNTRY: dict[str, tuple[Subdivision, ...]] = {}
-_BY_PARENT: dict[str, tuple[Subdivision, ...]] = {}
+_by_country_lists: dict[str, list[Subdivision]] = {}
+_by_parent_lists: dict[str, list[Subdivision]] = {}
 
 for _subdivision in SUBDIVISIONS:
-    _BY_COUNTRY.setdefault(_subdivision.country, ())
-    _BY_COUNTRY[_subdivision.country] += (_subdivision,)
+    _by_country_lists.setdefault(_subdivision.country, []).append(_subdivision)
     if _subdivision.parent is not None:
-        _BY_PARENT.setdefault(_subdivision.parent, ())
-        _BY_PARENT[_subdivision.parent] += (_subdivision,)
+        _by_parent_lists.setdefault(_subdivision.parent, []).append(_subdivision)
+
+_BY_COUNTRY: dict[str, tuple[Subdivision, ...]] = {
+    code: tuple(items) for code, items in _by_country_lists.items()
+}
+_BY_PARENT: dict[str, tuple[Subdivision, ...]] = {
+    code: tuple(items) for code, items in _by_parent_lists.items()
+}
+del _by_country_lists, _by_parent_lists, _subdivision
 
 
 def country_for_code(code: str) -> str | None:

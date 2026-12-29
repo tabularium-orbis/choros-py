@@ -42,6 +42,7 @@ class GenerateTest(unittest.TestCase):
             generate.coordinates({"latitude": 42, "longitude": -20.5}),
             "Coordinates(latitude=42.0, longitude=-20.5)",
         )
+        self.assertEqual(generate.coordinates(None), "None")
         self.assertEqual(generate.coordinates({"latitude": 0, "longitude": 0}), "None")
         with self.assertRaises(ValueError):
             generate.coordinates({"latitude": 91, "longitude": 0})
