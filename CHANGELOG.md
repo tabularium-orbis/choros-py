@@ -5,6 +5,8 @@ All notable changes to this package are documented in this file. Versions follow
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-29
+
 ### Added
 - The `country`, `currency` and `subdivision` modules, with offline lookups for ISO 3166-1, ISO 4217 and ISO 3166-2.
 - `country.by_name()` and `currency.by_name()`, ignoring case and Latin diacritics. A country matches its name, official name and aliases.
