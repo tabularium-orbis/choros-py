@@ -10,7 +10,7 @@
 <h1 align="center">Choros for Python</h1>
 
 An experimental Python implementation of Choros's offline country, currency,
-subdivision, holiday, and timezone catalogs. It provides ISO 3166-1 country records,
+subdivision, holiday, timezone, and localized name catalogs. It provides ISO 3166-1 country records,
 ISO 4217 currency records, ISO 3166-2 administrative subdivisions, official holiday
 calendars, and IANA/Windows timezone mappings from a pinned Choros data export, with
 no runtime dependencies or network access.
@@ -64,9 +64,17 @@ assert sc.name == "Santa Catarina"
   `by_country()`, `countries_for()`, `from_windows()`, `to_windows()`, `nearest()`,
   `is_valid()`, and `Zone.to_zoneinfo()` across 312 canonical IANA zones, 237 legacy
   aliases, and 141 CLDR Windows mappings.
+- `choros.names`: `supported_locales()`, `country_entry()`, `country()`,
+  `country_short()`, `region()`, `currency()`, `currency_symbol()`,
+  `timezone_city()` and `native_country()` across 26 CLDR locales.
 
-`import choros` loads countries and currencies. The larger subdivision, holiday, and
-timezone tables load on first use.
+`import choros` loads countries and currencies. The larger subdivision, holiday,
+timezone, and localized name tables load on first use.
+
+Localized name lookups apply BCP 47 locale fallback, including script, region,
+CLDR parent locale, and Chinese script rules. Timezone city lookup resolves legacy
+IANA aliases and derives omitted CLDR exemplar cities from canonical IDs. Native
+country names use each country's preferred official language.
 
 Each module also has `all()`, which returns every record as a tuple sorted by code.
 Code lookups ignore surrounding space and ASCII letter case. Numeric codes are
