@@ -1,5 +1,6 @@
 """Immutable records exposed by the Choros catalogs."""
 
+import datetime
 from dataclasses import dataclass
 
 
@@ -89,3 +90,28 @@ class Subdivision:
     name: str
     category: str
     parent: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class HolidaySource:
+    """An official source document referenced by a holiday calendar."""
+
+    country: str
+    url: str
+    published: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class Holiday:
+    """A holiday entry on a civil date."""
+
+    date: datetime.date
+    name: str
+    english_name: str
+    country: str
+    subdivision: str | None
+    type: str
+    observed: bool
+    note: str | None
+    source: str
+    status: str
