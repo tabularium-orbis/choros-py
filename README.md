@@ -90,10 +90,14 @@ assert sc.name == "Santa Catarina"
 - `choros.travel`: `all()`, `by_country()`, `by_driving_side()`, `by_plug_type()`,
   `is_emergency_number()`, `electrical_supplies()`, `plug_details()`,
   `plug_description()`, `socket_details()`, and `plug_usages()`.
+- `choros.phone`: `all()`, `by_country()`, `validate_national()`, `validate_e164()`,
+  `classify()`, `format_e164()`, `format_national()`, `format_international()`,
+  `format_dialing()`, `parse_e164()`, `parse_e164_candidates()`, `parse()`,
+  `parse_with_extension()`, and `format_rfc3966()`.
 
 `import choros` loads countries and currencies. The larger subdivision, holiday,
-timezone, group, locale, geo, historic, preferences, travel, localized name, and
-search tables load on first use.
+timezone, group, locale, geo, historic, preferences, travel, phone, localized name,
+and search tables load on first use.
 
 Localized name lookups apply BCP 47 locale fallback, including script, region,
 CLDR parent locale, and Chinese script rules. Timezone city lookup resolves legacy
@@ -146,8 +150,8 @@ generator, Python build tools, or network access.
 
 The Python package and the Rust crate cover the same country, currency,
 subdivision, holiday, timezone, localized names, group, locale, search, geo,
-historic, preferences, and travel catalogs. The remaining Go-only packages
-(`phone` and `address`, plus `search.Subdivisions`) are future parity candidates.
+historic, preferences, travel, and phone catalogs. The remaining Go-only package
+(`address`, plus `search.Subdivisions`) is the final parity candidate.
 
 ## Licensing
 
