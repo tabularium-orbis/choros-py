@@ -27,6 +27,19 @@ class Coordinates:
         a = min(1.0, sin_dlat * sin_dlat + math.cos(lat1) * math.cos(lat2) * sin_dlon * sin_dlon)
         return 2.0 * earth_radius_km * math.asin(math.sqrt(a))
 
+    def distance_miles(self, other: "Coordinates") -> float:
+        """Great-circle distance in statute miles."""
+        return self.distance_km(other) * 0.621371192237334
+
+    def bearing(self, other: "Coordinates") -> float:
+        """Initial compass bearing in degrees ``[0, 360)`` from ``self`` to ``other``."""
+        lat1 = math.radians(self.latitude)
+        lat2 = math.radians(other.latitude)
+        dlon = math.radians(other.longitude - self.longitude)
+        y = math.sin(dlon) * math.cos(lat2)
+        x = math.cos(lat1) * math.sin(lat2) - math.sin(lat1) * math.cos(lat2) * math.cos(dlon)
+        return (math.degrees(math.atan2(y, x)) + 360.0) % 360.0
+
 
 @dataclass(frozen=True, slots=True)
 class Country:
@@ -257,3 +270,99 @@ class WeightedTag:
     tag: Tag | None
     quality: float
     wildcard: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class HistoricCountry:
+    """An ISO 3166-3 formerly used country entry."""
+
+    code: str
+    alpha2: str
+    alpha3: str
+    numeric: str
+    name: str
+    withdrawn: str | None
+    successors: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Preferences:
+    """Unicode CLDR regional defaults for a country or territory."""
+
+    country: str
+    preferred_language: str | None
+    measurement_system: str
+    temperature_unit: str
+    paper_size: str
+    currency_pattern: str
+    decimal_separator: str
+    group_separator: str
+    hour_cycle: str
+    date_order: str
+    date_format: str
+    calendar: str
+    numbering_system: str
+    first_day_of_week: str
+    weekend_start: str
+    weekend_end: str
+
+
+@dataclass(frozen=True, slots=True)
+class TravelInfo:
+    """Travel, emergency, and electrical standards for a country or territory."""
+
+    country: str
+    driving_side: str | None
+    voltage: int
+    frequency: int
+    plug_types: tuple[str, ...]
+    emergency_numbers: tuple[str, ...]
+    emergency_pattern: str
+
+
+@dataclass(frozen=True, slots=True)
+class ElectricalSupply:
+    """A nominal household electrical supply in volts and hertz."""
+
+    voltage: int
+    frequency: int
+
+
+@dataclass(frozen=True, slots=True)
+class PlugVariant:
+    """One household plug configuration within a plug family."""
+
+    pins: int
+    grounded: bool
+    rated_amps: float
+
+
+@dataclass(frozen=True, slots=True)
+class PlugInfo:
+    """A plug family specification and selected common household variants."""
+
+    type: str
+    description: str
+    variants: tuple[PlugVariant, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class SocketInfo:
+    """Common physical fits for a socket family."""
+
+    type: str
+    accepts: tuple[str, ...]
+    variant_dependent: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class PlugUsage:
+    """Evidence entry for one plug family in a country's travel profile."""
+
+    type: str
+    status: str
+    standard: str | None
+    scope: str | None
+    authority: str | None
+    source: str | None
+    verified_on: str | None

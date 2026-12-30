@@ -10,13 +10,17 @@ from choros import (
     Coordinates,
     country,
     currency,
+    geo,
     group,
+    historic,
     holidays,
     locale,
     names,
+    preferences,
     search,
     subdivision,
     timezone,
+    travel,
 )
 
 CASES = Path(__file__).resolve().parent.parent / "data" / "conformance.json"
@@ -128,33 +132,134 @@ def _call_locale(function: str, args: list[Any]) -> tuple[Any, str | None]:
     raise AssertionError(f"unhandled locale function {function}")
 
 
+def _call_geo(function: str, args: list[Any]) -> Any:
+    if function == "neighbors":
+        return list(geo.neighbors(str(args[0])))
+    if function == "shares_border":
+        return geo.shares_border(str(args[0]), str(args[1]))
+    if function == "has_land_borders":
+        return geo.has_land_borders(str(args[0]))
+    if function == "is_landlocked":
+        return geo.is_landlocked(str(args[0]))
+    if function == "landlocked":
+        return list(geo.landlocked())
+    if function == "distance_km":
+        return geo.distance_km(str(args[0]), str(args[1]))
+    if function == "distance_miles":
+        return geo.distance_miles(str(args[0]), str(args[1]))
+    if function == "bearing":
+        return geo.bearing(str(args[0]), str(args[1]))
+    if function == "nearest":
+        res = geo.nearest(Coordinates(latitude=float(args[0]), longitude=float(args[1])))
+        return res[0].alpha2 if res is not None else None
+    raise AssertionError(f"unhandled geo function {function}")
+
+
+def _call_historic(function: str, args: list[Any]) -> Any:
+    if function == "by_code":
+        entry = historic.by_code(str(args[0]))
+        return entry.code if entry is not None else None
+    if function == "by_former_alpha2":
+        return [h.code for h in historic.by_former_alpha2(str(args[0]))]
+    if function == "by_successor":
+        return [h.code for h in historic.by_successor(str(args[0]))]
+    raise AssertionError(f"unhandled historic function {function}")
+
+
+def _call_preferences(function: str, args: list[Any]) -> Any:
+    if function == "by_country":
+        entry = preferences.by_country(str(args[0]))
+        return entry.country if entry is not None else None
+    if function == "is_weekend":
+        return preferences.is_weekend(str(args[0]), datetime.date.fromisoformat(args[1]))
+    if function == "is_business_day":
+        return preferences.is_business_day(str(args[0]), datetime.date.fromisoformat(args[1]))
+    if function == "next_business_day":
+        return preferences.next_business_day(
+            str(args[0]), datetime.date.fromisoformat(args[1])
+        ).isoformat()
+    if function == "add_business_days":
+        return preferences.add_business_days(
+            str(args[0]), datetime.date.fromisoformat(args[1]), int(args[2])
+        ).isoformat()
+    if function == "business_days_between":
+        return preferences.business_days_between(
+            str(args[0]),
+            datetime.date.fromisoformat(args[1]),
+            datetime.date.fromisoformat(args[2]),
+        )
+    raise AssertionError(f"unhandled preferences function {function}")
+
+
+def _call_travel(function: str, args: list[Any]) -> Any:
+    if function == "by_country":
+        entry = travel.by_country(str(args[0]))
+        return entry.country if entry is not None else None
+    if function == "by_driving_side":
+        return [t.country for t in travel.by_driving_side(str(args[0]))]
+    if function == "by_plug_type":
+        return [t.country for t in travel.by_plug_type(str(args[0]))]
+    if function == "is_emergency_number":
+        return travel.is_emergency_number(str(args[0]), str(args[1]))
+    if function == "electrical_supplies":
+        return [[s.voltage, s.frequency] for s in travel.electrical_supplies(str(args[0]))]
+    if function == "plug_details":
+        p = travel.plug_details(str(args[0]))
+        return p.type if p is not None else None
+    if function == "plug_description":
+        return travel.plug_description(str(args[0]), str(args[1]))
+    if function == "socket_details":
+        s = travel.socket_details(str(args[0]))
+        if s is None:
+            return None
+        return {"accepts": list(s.accepts), "variant_dependent": list(s.variant_dependent)}
+    if function == "plug_usages":
+        return [[u.type, u.status] for u in travel.plug_usages(str(args[0]))]
+    raise AssertionError(f"unhandled travel function {function}")
+
+
 class ConformanceTest(unittest.TestCase):
     def test_lookups_and_holidays_match_the_go_library(self) -> None:
         checked = 0
         for case in json.loads(CASES.read_text(encoding="utf-8")):
             module, function = case["function"].split(".")
-            with self.subTest(function=case["function"], args=case["args"]):
+            args = case["args"] or []
+            with self.subTest(function=case["function"], args=args):
                 if module == "holidays":
-                    got, got_error = _call_holiday(function, case["args"])
+                    got, got_error = _call_holiday(function, args)
                     want_error = case.get("error")
                     self.assertEqual(got_error, want_error)
                     if want_error is None:
                         self.assertEqual(got, case["want"])
                 elif module == "timezone":
-                    self.assertEqual(_call_timezone(function, case["args"]), case["want"])
+                    self.assertEqual(_call_timezone(function, args), case["want"])
                 elif module == "group":
-                    self.assertEqual(_call_group(function, case["args"]), case["want"])
+                    self.assertEqual(_call_group(function, args), case["want"])
                 elif module == "locale":
-                    got, got_error = _call_locale(function, case["args"])
+                    got, got_error = _call_locale(function, args)
                     want_error = case.get("error")
                     self.assertEqual(got_error, want_error)
                     if want_error is None:
                         self.assertEqual(got, case["want"])
+                elif module == "geo":
+                    got = _call_geo(function, args)
+                    want = case["want"]
+                    if isinstance(want, (int, float)) and not isinstance(want, bool):
+                        self.assertIsNotNone(got)
+                        self.assertAlmostEqual(got, want, delta=1e-6)
+                    else:
+                        self.assertEqual(got, want)
+                elif module == "historic":
+                    self.assertEqual(_call_historic(function, args), case["want"])
+                elif module == "preferences":
+                    self.assertEqual(_call_preferences(function, args), case["want"])
+                elif module == "travel":
+                    self.assertEqual(_call_travel(function, args), case["want"])
                 elif module == "names":
-                    got = getattr(names, function)(*case["args"])
+                    got = getattr(names, function)(*args)
                     self.assertEqual(got, case["want"])
                 elif module == "search":
-                    records = getattr(search, function)(*case["args"])
+                    records = getattr(search, function)(*args)
                     attr = {
                         "countries": "alpha2",
                         "currencies": "code",
@@ -165,14 +270,14 @@ class ConformanceTest(unittest.TestCase):
                     }[function]
                     self.assertEqual([getattr(r, attr) for r in records], case["want"])
                 else:
-                    got = getattr(MODULES[module], function)(*case["args"])
+                    got = getattr(MODULES[module], function)(*args)
                     if isinstance(got, tuple):
                         got = [getattr(record, CODES[module]) for record in got]
                     elif got is not None:
                         got = getattr(got, CODES[module])
                     self.assertEqual(got, case["want"])
             checked += 1
-        self.assertGreater(checked, 3000)
+        self.assertGreater(checked, 4000)
 
 
 if __name__ == "__main__":

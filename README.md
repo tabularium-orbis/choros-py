@@ -79,9 +79,21 @@ assert sc.name == "Santa Catarina"
 - `choros.search`: `countries()`, `currencies()`, `timezones()`, `languages()`,
   `scripts()`, and `groups()` for ranked, typo-tolerant multilingual lookup with
   exact identifier, symbol, TLD, flag, and calling-code precedence.
+- `choros.geo`: `neighbors()`, `neighbor_countries()`, `shares_border()`,
+  `has_land_borders()`, `is_landlocked()`, `landlocked()`, `distance_km()`,
+  `distance_miles()`, `bearing()`, and `nearest()`.
+- `choros.historic`: `all()`, `by_code()`, `by_former_alpha2()`, and
+  `by_successor()` for ISO 3166-3 formerly used country codes.
+- `choros.preferences`: `all()`, `by_country()`, `is_weekend()`,
+  `is_business_day()`, `next_business_day()`, `add_business_days()`,
+  `add_business_days_fn()`, and `business_days_between()` for CLDR regional defaults.
+- `choros.travel`: `all()`, `by_country()`, `by_driving_side()`, `by_plug_type()`,
+  `is_emergency_number()`, `electrical_supplies()`, `plug_details()`,
+  `plug_description()`, `socket_details()`, and `plug_usages()`.
 
 `import choros` loads countries and currencies. The larger subdivision, holiday,
-timezone, group, locale, localized name, and search tables load on first use.
+timezone, group, locale, geo, historic, preferences, travel, localized name, and
+search tables load on first use.
 
 Localized name lookups apply BCP 47 locale fallback, including script, region,
 CLDR parent locale, and Chinese script rules. Timezone city lookup resolves legacy
@@ -133,9 +145,9 @@ generator, Python build tools, or network access.
 ## Roadmap
 
 The Python package and the Rust crate cover the same country, currency,
-subdivision, holiday, and timezone catalogs. The broader Go library is the parity
-target for future work, including historical codes, localized names, locale
-preferences, phone and address data, geography, groups, and travel information.
+subdivision, holiday, timezone, localized names, group, locale, search, geo,
+historic, preferences, and travel catalogs. The remaining Go-only packages
+(`phone` and `address`, plus `search.Subdivisions`) are future parity candidates.
 
 ## Licensing
 
