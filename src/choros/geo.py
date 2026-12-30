@@ -107,3 +107,17 @@ def nearest(coords: Coordinates) -> tuple[Country, float] | None:
     if best is None:
         return None
     return best, best_dist
+
+
+__all__ = [
+    "bearing",
+    "distance_km",
+    "distance_miles",
+    "has_land_borders",
+    "is_landlocked",
+    "landlocked",
+    "nearest",
+    "neighbor_countries",
+    "neighbors",
+    "shares_border",
+]

@@ -97,3 +97,17 @@ def is_emergency_number(country: str, number: str) -> bool:
     if not digits:
         return False
     return _compile_pattern(info.emergency_pattern).fullmatch("".join(digits)) is not None
+
+
+__all__ = [
+    "all",
+    "by_country",
+    "by_driving_side",
+    "by_plug_type",
+    "electrical_supplies",
+    "is_emergency_number",
+    "plug_description",
+    "plug_details",
+    "plug_usages",
+    "socket_details",
+]

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 from . import country
 from ._generated_locales import (
     LANGUAGE_ALIASES,
@@ -402,7 +404,7 @@ def _range_specificity(pref: WeightedTag, supported: Tag) -> int:
     return n
 
 
-def match_accept_language(header: str, supported: tuple[Tag, ...] | list[Tag]) -> Tag | None:
+def match_accept_language(header: str, supported: Sequence[Tag]) -> Tag | None:
     """Negotiate the best matching :class:`Tag` from ``supported`` for an ``Accept-Language`` header."""
     if not supported:
         return None
