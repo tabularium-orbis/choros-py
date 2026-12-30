@@ -25,3 +25,6 @@ def by_former_alpha2(alpha2: str) -> tuple[HistoricCountry, ...]:
 def by_successor(alpha2: str) -> tuple[HistoricCountry, ...]:
     """Return all historic countries that transitioned into ``alpha2``, sorted by code."""
     return BY_SUCCESSOR.get(code_key(alpha2), ())
+
+
+__all__ = ["all", "by_code", "by_former_alpha2", "by_successor"]

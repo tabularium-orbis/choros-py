@@ -5,15 +5,15 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "choros"
 version = "0.9.0"
-description = "Offline country, currency, subdivision, holiday, and timezone catalogs from a pinned Choros data export"
+description = "Offline country, currency, subdivision, holiday, timezone, locale, phone, address, and regional catalogs from a pinned Choros data export"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0 AND CC-BY-4.0 AND LGPL-2.1-or-later AND Unicode-3.0"
 license-files = ["LICENSE", "NOTICE", "LICENSES/*.txt"]
 authors = [{ name = "Tabularium Orbis" }]
-keywords = ["country", "currency", "subdivision", "holidays", "iso-3166", "iso-3166-2", "iso-4217", "offline"]
+keywords = ["country", "currency", "subdivision", "holidays", "timezone", "locale", "phone", "address", "iso-3166", "iso-4217", "cldr", "offline"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",

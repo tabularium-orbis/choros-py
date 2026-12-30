@@ -495,3 +495,22 @@ def parse_with_extension(raw: str, default_country: str) -> tuple[PhoneNumber, s
     if len(extension) > _MAX_EXTENSION_DIGITS:
         raise InvalidNumberError(f"phone: extension too long in {raw!r}")
     return parse(number, default_country), extension
+
+
+__all__ = [
+    "InvalidNumberError",
+    "all",
+    "by_country",
+    "classify",
+    "format_dialing",
+    "format_e164",
+    "format_international",
+    "format_national",
+    "format_rfc3966",
+    "parse",
+    "parse_e164",
+    "parse_e164_candidates",
+    "parse_with_extension",
+    "validate_e164",
+    "validate_national",
+]
