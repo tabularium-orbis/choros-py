@@ -9,6 +9,11 @@
 
 <h1 align="center">Choros for Python</h1>
 
+[![PyPI](https://img.shields.io/pypi/v/choros.svg)](https://pypi.org/project/choros/)
+[![CI](https://github.com/tabularium-orbis/choros-py/actions/workflows/ci.yml/badge.svg)](https://github.com/tabularium-orbis/choros-py/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
+
 A zero-dependency Python library built from a pinned Choros data export. It
 provides lazy-loaded, offline lookups across 15 catalogs — countries,
 currencies, subdivisions, holidays, timezones, localized names, groups,
