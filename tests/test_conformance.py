@@ -7,7 +7,9 @@ from pathlib import Path
 from typing import Any
 
 from choros import (
+    AddressInput,
     Coordinates,
+    address,
     country,
     currency,
     geo,
@@ -261,6 +263,46 @@ def _call_phone(function: str, args: list[Any]) -> tuple[Any, str | None]:
     raise AssertionError(f"unhandled phone function {function}")
 
 
+def _address_input(raw: dict[str, Any]) -> AddressInput:
+    return AddressInput(
+        name=str(raw.get("name", "")),
+        organization=str(raw.get("organization", "")),
+        street_lines=tuple(str(line) for line in (raw.get("street_lines") or ())),
+        dependent_locality=str(raw.get("dependent_locality", "")),
+        city=str(raw.get("city", "")),
+        state=str(raw.get("state", "")),
+        postal_code=str(raw.get("postal_code", "")),
+        sorting_code=str(raw.get("sorting_code", "")),
+    )
+
+
+def _call_address(function: str, args: list[Any]) -> Any:
+    if function == "by_country":
+        fmt = address.by_country(str(args[0]))
+        return fmt.country if fmt is not None else None
+    if function == "requires_field":
+        return address.requires_field(str(args[0]), str(args[1]))
+    if function == "subdivisions":
+        return [s.key for s in address.subdivisions(str(args[0]))]
+    if function == "by_subdivision":
+        sub = address.by_subdivision(str(args[0]))
+        return sub.key if sub is not None else None
+    if function == "validate_postal_code":
+        return address.validate_postal_code(str(args[0]), str(args[1]))
+    if function == "validate_subdivision_postal_code":
+        return address.validate_subdivision_postal_code(str(args[0]), str(args[1]), str(args[2]))
+    if function == "render":
+        return list(address.render(str(args[0]), _address_input(args[1])))
+    if function == "render_latin":
+        return list(address.render_latin(str(args[0]), _address_input(args[1])))
+    if function == "validate":
+        return [
+            [iss.field or "", iss.code]
+            for iss in address.validate(str(args[0]), _address_input(args[1]))
+        ]
+    raise AssertionError(f"unhandled address function {function}")
+
+
 class ConformanceTest(unittest.TestCase):
     def test_lookups_and_holidays_match_the_go_library(self) -> None:
         checked = 0
@@ -304,6 +346,8 @@ class ConformanceTest(unittest.TestCase):
                     self.assertEqual(got_error, want_error)
                     if want_error is None:
                         self.assertEqual(got, case["want"])
+                elif module == "address":
+                    self.assertEqual(_call_address(function, args), case["want"])
                 elif module == "names":
                     got = getattr(names, function)(*args)
                     self.assertEqual(got, case["want"])
@@ -316,6 +360,7 @@ class ConformanceTest(unittest.TestCase):
                         "languages": "code",
                         "scripts": "code",
                         "groups": "code",
+                        "subdivisions": "code",
                     }[function]
                     self.assertEqual([getattr(r, attr) for r in records], case["want"])
                 else:
@@ -326,7 +371,7 @@ class ConformanceTest(unittest.TestCase):
                         got = getattr(got, CODES[module])
                     self.assertEqual(got, case["want"])
             checked += 1
-        self.assertGreater(checked, 4500)
+        self.assertGreater(checked, 4700)
 
 
 if __name__ == "__main__":

@@ -77,8 +77,9 @@ assert sc.name == "Santa Catarina"
   `match_accept_language()`, plus `Tag.maximize()`, `Tag.minimize()`, and
   `Tag.script_direction()`.
 - `choros.search`: `countries()`, `currencies()`, `timezones()`, `languages()`,
-  `scripts()`, and `groups()` for ranked, typo-tolerant multilingual lookup with
-  exact identifier, symbol, TLD, flag, and calling-code precedence.
+  `scripts()`, `groups()`, and `subdivisions()` for ranked, typo-tolerant
+  multilingual lookup with exact identifier, symbol, TLD, flag, and calling-code
+  precedence.
 - `choros.geo`: `neighbors()`, `neighbor_countries()`, `shares_border()`,
   `has_land_borders()`, `is_landlocked()`, `landlocked()`, `distance_km()`,
   `distance_miles()`, `bearing()`, and `nearest()`.
@@ -94,10 +95,14 @@ assert sc.name == "Santa Catarina"
   `classify()`, `format_e164()`, `format_national()`, `format_international()`,
   `format_dialing()`, `parse_e164()`, `parse_e164_candidates()`, `parse()`,
   `parse_with_extension()`, and `format_rfc3966()`.
+- `choros.address`: `all()`, `by_country()`, `requires_field()`, `subdivisions()`,
+  `by_subdivision()`, `validate_postal_code()`, `validate_subdivision_postal_code()`,
+  `render()`, `render_latin()`, and `validate()` backed by Google Address Data
+  Service (`libaddressinput`, CC BY 4.0).
 
 `import choros` loads countries and currencies. The larger subdivision, holiday,
-timezone, group, locale, geo, historic, preferences, travel, phone, localized name,
-and search tables load on first use.
+timezone, group, locale, geo, historic, preferences, travel, phone, address,
+localized name, and search tables load on first use.
 
 Localized name lookups apply BCP 47 locale fallback, including script, region,
 CLDR parent locale, and Chinese script rules. Timezone city lookup resolves legacy
@@ -148,16 +153,17 @@ generator, Python build tools, or network access.
 
 ## Roadmap
 
-The Python package and the Rust crate cover the same country, currency,
-subdivision, holiday, timezone, localized names, group, locale, search, geo,
-historic, preferences, travel, and phone catalogs. The remaining Go-only package
-(`address`, plus `search.Subdivisions`) is the final parity candidate.
+The Python package and the Rust crate have full catalog parity with the Go
+library across all 15 packages: country, currency, subdivision, holiday,
+timezone, localized names, group, locale, search (including subdivisions), geo,
+historic, preferences, travel, phone, and address.
 
 ## Licensing
 
 Choros-authored Python code and data are licensed under Apache-2.0. The
-generated country, currency, and subdivision tables and the export files in
-`data/` contain `iso-codes` data under LGPL-2.1-or-later and Unicode CLDR data
-under Unicode-3.0. The package metadata declares all three licenses. See
-`LICENSES/`, `data/data-licenses.md` and `data/manifest.json` for license and
-provenance details.
+generated tables and the export files in `data/` contain `iso-codes` data under
+LGPL-2.1-or-later, Unicode CLDR data under Unicode-3.0, and Google Address Data
+Service (`libaddressinput`) address metadata under CC-BY-4.0. The package
+metadata declares all four licenses. See `LICENSES/`, `NOTICE`,
+`data/data-licenses.md`, and `data/manifest.json` for license and provenance
+details.
