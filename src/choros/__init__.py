@@ -1,4 +1,6 @@
-"""Offline country, currency, subdivision, holiday, timezone, and name lookups from Choros data."""
+"""Offline country, currency, subdivision, holiday, timezone, locale, geo, historic,
+preferences, travel, and name lookups from Choros data.
+"""
 
 from importlib import import_module
 
@@ -9,13 +11,21 @@ from ._models import (
     Country,
     CountryLanguage,
     Currency,
+    ElectricalSupply,
     Group,
+    HistoricCountry,
     Holiday,
     HolidaySource,
     Language,
+    PlugInfo,
+    PlugUsage,
+    PlugVariant,
+    Preferences,
     Script,
+    SocketInfo,
     Subdivision,
     Tag,
+    TravelInfo,
     WeightedTag,
     Zone,
 )
@@ -23,7 +33,19 @@ from ._models import (
 # Type checkers treat this name as true. Importing it from typing would slow the import.
 TYPE_CHECKING = False
 if TYPE_CHECKING:
-    from . import group, holidays, locale, names, search, subdivision, timezone
+    from . import (
+        geo,
+        group,
+        historic,
+        holidays,
+        locale,
+        names,
+        preferences,
+        search,
+        subdivision,
+        timezone,
+        travel,
+    )
 
 __all__ = [
     "DATA_VERSION",
@@ -31,29 +53,53 @@ __all__ = [
     "Country",
     "CountryLanguage",
     "Currency",
+    "ElectricalSupply",
     "Group",
+    "HistoricCountry",
     "Holiday",
     "HolidaySource",
     "Language",
+    "PlugInfo",
+    "PlugUsage",
+    "PlugVariant",
+    "Preferences",
     "Script",
+    "SocketInfo",
     "Subdivision",
     "Tag",
+    "TravelInfo",
     "WeightedTag",
     "Zone",
     "country",
     "currency",
+    "geo",
     "group",
+    "historic",
     "holidays",
     "locale",
     "names",
+    "preferences",
     "search",
     "subdivision",
     "timezone",
+    "travel",
 ]
 
 
 def __getattr__(name: str) -> object:
     # Larger catalogs load on first use so `import choros` stays lightweight.
-    if name in ("group", "holidays", "locale", "names", "search", "subdivision", "timezone"):
+    if name in (
+        "geo",
+        "group",
+        "historic",
+        "holidays",
+        "locale",
+        "names",
+        "preferences",
+        "search",
+        "subdivision",
+        "timezone",
+        "travel",
+    ):
         return import_module(f".{name}", __name__)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
