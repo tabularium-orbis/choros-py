@@ -5,6 +5,15 @@ All notable changes to this package are documented in this file. Versions follow
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-30
+
+### Changed
+
+- First stable `1.0.0` release with full 15-catalog parity against Choros `v1.20261230.1` (4,823 conformance vectors across 112 functions), zero runtime dependencies, lazy imports, and `mypy --strict` typing (`py.typed`).
+- Added explicit `__all__` exports to every public module (`geo`, `historic`, `phone`, `preferences`, `travel`) and widened `choros.locale.match_accept_language` to accept `collections.abc.Sequence[Tag]`.
+- Added public API export, docstring, and `py.typed` verification tests (`tests/test_public_api.py`).
+- Updated `pyproject.toml` (`description`, `keywords`, `Development Status :: 5 - Production/Stable`) and `README.md` for full 15-catalog parity.
+
 ## [0.9.0] - 2026-12-30
 
 ### Added
