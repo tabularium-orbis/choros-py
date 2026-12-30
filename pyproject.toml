@@ -8,7 +8,7 @@ version = "0.8.0"
 description = "Offline country, currency, subdivision, holiday, and timezone catalogs from a pinned Choros data export"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "Apache-2.0 AND LGPL-2.1-or-later AND Unicode-3.0"
+license = "Apache-2.0 AND CC-BY-4.0 AND LGPL-2.1-or-later AND Unicode-3.0"
 license-files = ["LICENSE", "NOTICE", "LICENSES/*.txt"]
 authors = [{ name = "Tabularium Orbis" }]
 keywords = ["country", "currency", "subdivision", "holidays", "iso-3166", "iso-3166-2", "iso-4217", "offline"]

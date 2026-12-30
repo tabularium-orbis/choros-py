@@ -1,5 +1,5 @@
 """Offline country, currency, subdivision, holiday, timezone, locale, geo, historic,
-preferences, travel, phone, and name lookups from Choros data.
+preferences, travel, phone, address, and name lookups from Choros data.
 """
 
 from importlib import import_module
@@ -7,6 +7,10 @@ from importlib import import_module
 from . import country, currency
 from ._generated import DATA_VERSION
 from ._models import (
+    AddressFormat,
+    AddressInput,
+    AddressIssue,
+    AddressSubdivisionFormat,
     Coordinates,
     Country,
     CountryLanguage,
@@ -36,6 +40,7 @@ from ._models import (
 TYPE_CHECKING = False
 if TYPE_CHECKING:
     from . import (
+        address,
         geo,
         group,
         historic,
@@ -52,6 +57,10 @@ if TYPE_CHECKING:
 
 __all__ = [
     "DATA_VERSION",
+    "AddressFormat",
+    "AddressInput",
+    "AddressIssue",
+    "AddressSubdivisionFormat",
     "Coordinates",
     "Country",
     "CountryLanguage",
@@ -75,6 +84,7 @@ __all__ = [
     "TravelInfo",
     "WeightedTag",
     "Zone",
+    "address",
     "country",
     "currency",
     "geo",
@@ -95,6 +105,7 @@ __all__ = [
 def __getattr__(name: str) -> object:
     # Larger catalogs load on first use so `import choros` stays lightweight.
     if name in (
+        "address",
         "geo",
         "group",
         "historic",
