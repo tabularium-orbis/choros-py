@@ -1,5 +1,5 @@
 """Offline country, currency, subdivision, holiday, timezone, locale, geo, historic,
-preferences, travel, and name lookups from Choros data.
+preferences, travel, phone, and name lookups from Choros data.
 """
 
 from importlib import import_module
@@ -17,6 +17,8 @@ from ._models import (
     Holiday,
     HolidaySource,
     Language,
+    PhoneMetadata,
+    PhoneNumber,
     PlugInfo,
     PlugUsage,
     PlugVariant,
@@ -40,6 +42,7 @@ if TYPE_CHECKING:
         holidays,
         locale,
         names,
+        phone,
         preferences,
         search,
         subdivision,
@@ -59,6 +62,8 @@ __all__ = [
     "Holiday",
     "HolidaySource",
     "Language",
+    "PhoneMetadata",
+    "PhoneNumber",
     "PlugInfo",
     "PlugUsage",
     "PlugVariant",
@@ -78,6 +83,7 @@ __all__ = [
     "holidays",
     "locale",
     "names",
+    "phone",
     "preferences",
     "search",
     "subdivision",
@@ -95,6 +101,7 @@ def __getattr__(name: str) -> object:
         "holidays",
         "locale",
         "names",
+        "phone",
         "preferences",
         "search",
         "subdivision",

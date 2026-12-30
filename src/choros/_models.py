@@ -366,3 +366,52 @@ class PlugUsage:
     authority: str | None
     source: str | None
     verified_on: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class PhoneMetadata:
+    """Country-level dialing rules and validation metadata from ``libphonenumber``."""
+
+    country: str
+    calling_code: str
+    main_country: bool
+    international_prefix: str | None
+    national_prefix: str | None
+    leading_digits: str | None
+    national_pattern: str
+    national_lengths: tuple[int, ...]
+    example_number: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class PhoneNumber:
+    """A validated, parsed ITU-T E.164 telephone number."""
+
+    country: str
+    calling_code: str
+    national: str
+    e164: str
+    type: str = ""
+
+    def __str__(self) -> str:
+        return self.e164
+
+    def format_national(self) -> str:
+        """Format this number using its country's domestic numbering format."""
+        from . import phone
+
+        formatted = phone.format_national(self.country, self.national)
+        return formatted if formatted is not None else self.national
+
+    def format_international(self) -> str:
+        """Format this number using its country's international display format."""
+        from . import phone
+
+        formatted = phone.format_international(self.country, self.national)
+        return formatted if formatted is not None else self.e164
+
+    def rfc3966(self, extension: str = "") -> str | None:
+        """Format this number as an RFC 3966 global ``tel:`` URI."""
+        from . import phone
+
+        return phone.format_rfc3966(self.e164, extension)

@@ -16,6 +16,7 @@ from choros import (
     holidays,
     locale,
     names,
+    phone,
     preferences,
     search,
     subdivision,
@@ -218,6 +219,48 @@ def _call_travel(function: str, args: list[Any]) -> Any:
     raise AssertionError(f"unhandled travel function {function}")
 
 
+def _call_phone(function: str, args: list[Any]) -> tuple[Any, str | None]:
+    if function == "by_country":
+        m = phone.by_country(str(args[0]))
+        return (m.country if m is not None else None), None
+    if function == "validate_national":
+        return phone.validate_national(str(args[0]), str(args[1])), None
+    if function == "validate_e164":
+        return phone.validate_e164(str(args[0])), None
+    if function == "classify":
+        return phone.classify(str(args[0]), str(args[1])), None
+    if function == "format_e164":
+        return phone.format_e164(str(args[0]), str(args[1])), None
+    if function == "format_national":
+        return phone.format_national(str(args[0]), str(args[1])), None
+    if function == "format_international":
+        return phone.format_international(str(args[0]), str(args[1])), None
+    if function == "format_dialing":
+        return phone.format_dialing(str(args[0]), str(args[1]), str(args[2])), None
+    if function == "rfc3966":
+        return phone.format_rfc3966(str(args[0]), str(args[1])), None
+    try:
+        if function == "parse_e164":
+            n = phone.parse_e164(str(args[0]))
+            return {"country": n.country, "e164": n.e164, "type": n.type}, None
+        if function == "parse_e164_candidates":
+            return [n.country for n in phone.parse_e164_candidates(str(args[0]))], None
+        if function == "parse":
+            n = phone.parse(str(args[0]), str(args[1]))
+            return {"country": n.country, "e164": n.e164, "type": n.type}, None
+        if function == "parse_with_extension":
+            n, ext = phone.parse_with_extension(str(args[0]), str(args[1]))
+            return {
+                "country": n.country,
+                "e164": n.e164,
+                "type": n.type,
+                "extension": ext,
+            }, None
+    except phone.InvalidNumberError:
+        return None, "invalid_number"
+    raise AssertionError(f"unhandled phone function {function}")
+
+
 class ConformanceTest(unittest.TestCase):
     def test_lookups_and_holidays_match_the_go_library(self) -> None:
         checked = 0
@@ -255,6 +298,12 @@ class ConformanceTest(unittest.TestCase):
                     self.assertEqual(_call_preferences(function, args), case["want"])
                 elif module == "travel":
                     self.assertEqual(_call_travel(function, args), case["want"])
+                elif module == "phone":
+                    got, got_error = _call_phone(function, args)
+                    want_error = case.get("error")
+                    self.assertEqual(got_error, want_error)
+                    if want_error is None:
+                        self.assertEqual(got, case["want"])
                 elif module == "names":
                     got = getattr(names, function)(*args)
                     self.assertEqual(got, case["want"])
@@ -277,7 +326,7 @@ class ConformanceTest(unittest.TestCase):
                         got = getattr(got, CODES[module])
                     self.assertEqual(got, case["want"])
             checked += 1
-        self.assertGreater(checked, 4000)
+        self.assertGreater(checked, 4500)
 
 
 if __name__ == "__main__":
