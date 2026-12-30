@@ -1,6 +1,8 @@
-"""Ranked, typo-tolerant offline search across countries, currencies, and IANA timezones."""
+"""Ranked, typo-tolerant offline search across countries, currencies, subdivisions, and IANA timezones."""
 
 from __future__ import annotations
+
+from collections.abc import Sequence
 
 from . import country, currency
 from ._generated import COUNTRIES, CURRENCIES
@@ -16,7 +18,7 @@ from ._generated_search import (
     TIMEZONE_COUNTRY_INDICES,
     TIMEZONE_LABELS,
 )
-from ._models import Country, Currency, Group, Language, Script, Zone
+from ._models import Country, Currency, Group, Language, Script, Subdivision, Zone
 from ._text import rune_mask, words
 
 _NO_MATCH = 5
@@ -291,4 +293,75 @@ def groups(query: str) -> tuple[Group, ...]:
     return tuple(GROUPS[idx] for _, idx in hits)
 
 
-__all__ = ["countries", "currencies", "groups", "languages", "scripts", "timezones"]
+def subdivisions(query: str, countries: Sequence[str] = ()) -> tuple[Subdivision, ...]:
+    """Search ISO 3166-2 subdivisions by exact code, optional country-filtered local suffix,
+    or ranked text across ISO 3166-2 and Google ``libaddressinput`` subdivision names.
+    """
+    raw = query.strip()
+    if not raw:
+        return ()
+    from . import subdivision as subdivision_mod
+    from ._generated_search_subdivisions import SUBDIVISION_COUNTRY_RANGES, SUBDIVISION_LABELS
+    from ._generated_subdivisions import SUBDIVISIONS
+
+    allowed: list[str] = []
+    if countries:
+        for c in countries:
+            entry = country.by_alpha2(c)
+            if entry is not None and entry.alpha2 not in allowed:
+                allowed.append(entry.alpha2)
+        if not allowed:
+            return ()
+
+    hit = subdivision_mod.by_code(raw)
+    if hit is not None:
+        if not allowed or hit.country in allowed:
+            return (hit,)
+        return ()
+
+    if allowed and "-" not in raw and raw.isascii():
+        upper = raw.upper()
+        exact: list[Subdivision] = []
+        for cc in allowed:
+            sub = subdivision_mod.by_code(f"{cc}-{upper}")
+            if sub is not None:
+                exact.append(sub)
+        if exact:
+            exact.sort(key=lambda s: s.code)
+            return tuple(exact)
+
+    q = words(raw)
+    if not q:
+        return ()
+    word = " " + q
+    length = len(q)
+    q_mask = rune_mask(q)
+    hits: list[tuple[int, int]] = []
+    if not allowed:
+        for idx, labels in enumerate(SUBDIVISION_LABELS):
+            r = _best_rank(q, word, length, q_mask, labels)
+            if r < _NO_MATCH:
+                hits.append((r, idx))
+    else:
+        for cc in allowed:
+            bounds = SUBDIVISION_COUNTRY_RANGES.get(cc)
+            if bounds is None:
+                continue
+            start, end = bounds
+            for idx in range(start, end):
+                r = _best_rank(q, word, length, q_mask, SUBDIVISION_LABELS[idx])
+                if r < _NO_MATCH:
+                    hits.append((r, idx))
+    hits.sort()
+    return tuple(SUBDIVISIONS[idx] for _, idx in hits)
+
+
+__all__ = [
+    "countries",
+    "currencies",
+    "groups",
+    "languages",
+    "scripts",
+    "subdivisions",
+    "timezones",
+]

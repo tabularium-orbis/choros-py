@@ -415,3 +415,57 @@ class PhoneNumber:
         from . import phone
 
         return phone.format_rfc3966(self.e164, extension)
+
+
+@dataclass(frozen=True, slots=True)
+class AddressFormat:
+    """Country-level postal address rules and field metadata from ``libaddressinput``."""
+
+    country: str
+    template: str
+    latin_template: str | None
+    required: tuple[str, ...]
+    uppercase: tuple[str, ...]
+    postal_code_pattern: str | None
+    postal_code_example: str | None
+    postal_code_type: str | None
+    state_type: str | None
+    locality_type: str | None
+    sublocality_type: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class AddressSubdivisionFormat:
+    """Subdivision-level postal metadata from ``libaddressinput``."""
+
+    country: str
+    key: str
+    code: str | None
+    name: str | None
+    latin_name: str | None
+    postal_code_pattern: str | None
+    postal_code_example: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class AddressInput:
+    """Structured address fields for :func:`choros.address.render` and
+    :func:`choros.address.validate`.
+    """
+
+    name: str = ""
+    organization: str = ""
+    street_lines: tuple[str, ...] = ()
+    dependent_locality: str = ""
+    city: str = ""
+    state: str = ""
+    postal_code: str = ""
+    sorting_code: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class AddressIssue:
+    """A validation problem reported by :func:`choros.address.validate`."""
+
+    field: str | None
+    code: str
