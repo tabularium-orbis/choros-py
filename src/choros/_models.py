@@ -145,6 +145,19 @@ class Holiday:
 
 
 @dataclass(frozen=True, slots=True)
+class MakeupWorkday:
+    """A weekend date that the publisher turned into a working day."""
+
+    date: datetime.date
+    country: str
+    subdivision: str | None
+    note: str | None
+    """The publisher's wording in the source language, such as the day off it makes up for."""
+    source: str
+    status: str
+
+
+@dataclass(frozen=True, slots=True)
 class Zone:
     """A canonical IANA Time Zone Database entry from ``zone1970.tab``."""
 
