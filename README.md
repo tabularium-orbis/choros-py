@@ -62,9 +62,11 @@ assert sc.name == "Santa Catarina"
   `children()`, `by_category()` and `country_for_code()`.
 - `choros.holidays`: `for_country()`, `for_subdivision()`, `calendar()`,
   `supported_countries()`, `supported_subdivisions()`, `is_holiday()`, `holiday_on()`,
-  `next_holiday()`, `between()`, `is_business_day()`, `add_business_days()` and
-  `business_days_between()` for the countries and subdivisions in the bundled
-  data. Uncovered years raise `NoCoverageError`.
+  `next_holiday()`, `between()`, `is_business_day()`, `add_business_days()`,
+  `business_days_between()`, `makeup_workdays()` and `is_makeup_workday()` for the
+  countries and subdivisions in the bundled data. `next_holiday()`, `between()` and the
+  business-day functions raise `NoCoverageError` for uncovered years. Make-up workdays are weekend dates that a government turned into
+  working days; the business-day functions count them as working days.
 - `choros.timezone`: `by_id()`, `canonical()`, `resolve()`, `is_alias()`, `aliases()`,
   `by_country()`, `countries_for()`, `from_windows()`, `to_windows()`, `nearest()`,
   `is_valid()`, and `Zone.to_zoneinfo()` across 312 canonical IANA zones, 237 legacy

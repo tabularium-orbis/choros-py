@@ -4,15 +4,21 @@ Use :func:`for_country` or :func:`for_subdivision` to obtain a :class:`Calendar`
 Check :meth:`Calendar.has_coverage` before interpreting a ``False`` result from
 :meth:`Calendar.is_holiday`. Business-day calculations and
 :meth:`Calendar.next_holiday` raise :class:`NoCoverageError` whenever a required
-calendar or year has no data.
+calendar or year has no data. They count the weekend dates listed by
+:meth:`Calendar.makeup_workdays` as working days.
 """
 
 from __future__ import annotations
 
 import datetime
 
-from ._generated_holidays import CALENDARS, SUPPORTED_COUNTRIES, SUPPORTED_SUBDIVISIONS
-from ._models import Holiday, HolidaySource
+from ._generated_holidays import (
+    CALENDARS,
+    MAKEUP_WORKDAYS,
+    SUPPORTED_COUNTRIES,
+    SUPPORTED_SUBDIVISIONS,
+)
+from ._models import Holiday, HolidaySource, MakeupWorkday
 from ._text import code_key
 
 _ONE_DAY = datetime.timedelta(days=1)
@@ -123,6 +129,23 @@ class Calendar:
                 return True
         return False
 
+    def makeup_workdays(self, year: int) -> tuple[MakeupWorkday, ...]:
+        """Return the published make-up workdays of *year* in date order.
+
+        These are weekend dates that count as working days, usually in exchange for a
+        day off next to a holiday. The result is empty outside coverage and when there
+        are none. A later year can lack them because its schedule is not published yet.
+        """
+        return tuple(m for m in MAKEUP_WORKDAYS.get(self._code, ()) if m.date.year == year)
+
+    def is_makeup_workday(self, day: datetime.date) -> bool:
+        """Report whether *day* is a published make-up workday in this calendar."""
+        d = _as_date(day)
+        return any(m.date == d for m in MAKEUP_WORKDAYS.get(self._code, ()))
+
+    def _is_day_off_by_week(self, mask: int, day: datetime.date) -> bool:
+        return _is_weekend(mask, day) and not self.is_makeup_workday(day)
+
     def _require_year(self, year: int) -> tuple[int, tuple[Holiday, ...]]:
         if self._data is None:
             raise NoCoverageError("", year)
@@ -157,10 +180,14 @@ class Calendar:
         return tuple(entry for entries in year_lists for entry in entries if a <= entry.date < b)
 
     def is_business_day(self, day: datetime.date) -> bool:
-        """Report whether *day* is a working day (neither weekend nor non-optional holiday)."""
+        """Report whether *day* is a working day.
+
+        A working day is not a non-optional holiday, and is either outside the weekend
+        or a make-up workday.
+        """
         d = _as_date(day)
         mask, entries = self._require_year(d.year)
-        if _is_weekend(mask, d):
+        if self._is_day_off_by_week(mask, d):
             return False
         return not any(entry.date == d and entry.type != "optional" for entry in entries)
 
@@ -180,7 +207,7 @@ class Calendar:
         while remaining != 0:
             while True:
                 d = d + delta
-                if not _is_weekend(mask, d):
+                if not self._is_day_off_by_week(mask, d):
                     break
             _, entries = self._require_year(d.year)
             if not any(entry.date == d and entry.type != "optional" for entry in entries):
@@ -208,7 +235,8 @@ class Calendar:
                 prev_date = entry.date
                 if a <= entry.date < b and not _is_weekend(mask, entry.date):
                     excluded += 1
-        return sign * (_count_non_weekend_days(mask, a, b) - excluded)
+        makeup = sum(a <= m.date < b for m in MAKEUP_WORKDAYS.get(self._code, ()))
+        return sign * (_count_non_weekend_days(mask, a, b) - excluded + makeup)
 
 
 def for_country(country: str) -> Calendar:
@@ -267,6 +295,16 @@ def is_holiday(country: str, day: datetime.date) -> bool:
     return for_country(country).is_holiday(day)
 
 
+def makeup_workdays(country: str, year: int) -> tuple[MakeupWorkday, ...]:
+    """Return the published make-up workdays of *country*'s national calendar in *year*."""
+    return for_country(country).makeup_workdays(year)
+
+
+def is_makeup_workday(country: str, day: datetime.date) -> bool:
+    """Report whether *day* is a published make-up workday in *country*'s national calendar."""
+    return for_country(country).is_makeup_workday(day)
+
+
 def next_holiday(country: str, day: datetime.date) -> Holiday:
     """Return the first non-optional national holiday strictly after *day*."""
     return for_country(country).next_holiday(day)
@@ -301,6 +339,7 @@ __all__ = [
     "Calendar",
     "Holiday",
     "HolidaySource",
+    "MakeupWorkday",
     "NoCoverageError",
     "add_business_days",
     "between",
@@ -314,6 +353,8 @@ __all__ = [
     "holiday_on",
     "is_business_day",
     "is_holiday",
+    "is_makeup_workday",
+    "makeup_workdays",
     "next_business_day",
     "next_holiday",
     "supported_countries",

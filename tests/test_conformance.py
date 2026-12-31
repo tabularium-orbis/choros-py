@@ -38,6 +38,10 @@ def _call_holiday(function: str, args: list[Any]) -> tuple[Any, str | None]:
             return list(cal.coverage()), None
         if function == "is_holiday":
             return cal.is_holiday(datetime.date.fromisoformat(args[1])), None
+        if function == "makeup_workdays":
+            return [m.date.isoformat() for m in cal.makeup_workdays(int(args[1]))], None
+        if function == "is_makeup_workday":
+            return cal.is_makeup_workday(datetime.date.fromisoformat(args[1])), None
         if function == "is_business_day":
             return cal.is_business_day(datetime.date.fromisoformat(args[1])), None
         if function == "business_days_between":
