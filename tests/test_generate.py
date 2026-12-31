@@ -30,9 +30,36 @@ class GenerateTest(unittest.TestCase):
 
     def test_unknown_schema_is_rejected(self) -> None:
         path = self.data / "manifest.json"
-        path.write_text(json.dumps({"schema_version": 2}), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "schema_version 2"):
+        for version in (1, 2):
+            path.write_text(json.dumps({"schema_version": version}), encoding="utf-8")
+            self.assertEqual(generate.load_manifest(), {"schema_version": version})
+        path.write_text(json.dumps({"schema_version": 3}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "schema_version 3"):
             generate.load_manifest()
+
+    def test_makeup_workdays(self) -> None:
+        day = {"date": "2026-01-10", "status": "confirmed", "source": "https://example.org"}
+        calendars = [
+            {"code": "AA", "country": "AA", "years": [{"year": 2026, "holidays": []}]},
+            {
+                "code": "HU",
+                "country": "HU",
+                "years": [{"year": 2026, "holidays": [], "makeup_workdays": [day]}],
+            },
+        ]
+        self.assertEqual(
+            generate.makeup_workday_lines(calendars),
+            [
+                "MAKEUP_WORKDAYS: dict[str, tuple[MakeupWorkday, ...]] = {",
+                "    'HU': (",
+                (
+                    "        MakeupWorkday(date=datetime.date(2026, 1, 10), country='HU', "
+                    "subdivision=None, note=None, source='https://example.org', status='confirmed'),"
+                ),
+                "    ),",
+                "}",
+            ],
+        )
 
     def test_flag(self) -> None:
         self.assertEqual(generate.flag("BR"), "🇧🇷")

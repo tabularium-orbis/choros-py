@@ -2,8 +2,9 @@ import datetime
 import subprocess
 import sys
 import unittest
+from unittest import mock
 
-from choros import holidays
+from choros import MakeupWorkday, holidays
 
 
 class HolidayTests(unittest.TestCase):
@@ -22,6 +23,42 @@ class HolidayTests(unittest.TestCase):
         by = holidays.for_subdivision(" de-by ")
         self.assertEqual((by.code, by.country, by.subdivision), ("DE-BY", "DE", "DE-BY"))
         self.assertEqual(holidays.for_subdivision("DE").coverage(), ())
+
+    def test_makeup_workdays(self) -> None:
+        # Saturday January 10, 2026, set here so the test does not depend on the bundled data.
+        saturday = datetime.date(2026, 1, 10)
+        friday, sunday = datetime.date(2026, 1, 9), datetime.date(2026, 1, 11)
+        monday = datetime.date(2026, 1, 12)
+        entry = MakeupWorkday(saturday, "HU", None, "note", "https://example.org", "confirmed")
+        hu = holidays.for_country("HU")
+        with mock.patch.dict(holidays.MAKEUP_WORKDAYS, clear=True):
+            self.assertEqual(hu.makeup_workdays(2026), ())
+            self.assertFalse(hu.is_business_day(saturday))
+            weekdays = hu.business_days_between(friday, monday)
+        self.assertEqual(weekdays, 1)
+        with mock.patch.dict(holidays.MAKEUP_WORKDAYS, {"HU": (entry,)}, clear=True):
+            self.assertEqual(hu.makeup_workdays(2026), (entry,))
+            self.assertEqual(holidays.makeup_workdays("hu", 2026), (entry,))
+            self.assertEqual(hu.makeup_workdays(2027), ())
+            self.assertEqual(hu.makeup_workdays(1900), ())
+            self.assertTrue(hu.is_makeup_workday(saturday))
+            self.assertTrue(hu.is_makeup_workday(datetime.datetime(2026, 1, 10, 23, 59)))
+            self.assertTrue(holidays.is_makeup_workday("HU", saturday))
+            self.assertFalse(hu.is_makeup_workday(sunday))
+            self.assertFalse(hu.is_holiday(saturday))
+            self.assertTrue(hu.is_business_day(saturday))
+            self.assertFalse(hu.is_business_day(sunday))
+            self.assertEqual(hu.next_business_day(friday), saturday)
+            self.assertEqual(hu.next_business_day(saturday), monday)
+            self.assertEqual(hu.add_business_days(monday, -1), saturday)
+            self.assertEqual(hu.add_business_days(monday, -2), friday)
+            self.assertEqual(hu.business_days_between(friday, monday), 2)
+            self.assertEqual(hu.business_days_between(monday, friday), -2)
+            self.assertEqual(hu.business_days_between(friday, saturday), 1)
+            # Other calendars keep their weekends.
+            self.assertFalse(holidays.is_business_day("BR", saturday))
+        self.assertEqual(holidays.calendar("ZZ").makeup_workdays(2026), ())
+        self.assertFalse(holidays.calendar("ZZ").is_makeup_workday(saturday))
 
     def test_optional_days_and_between(self) -> None:
         br = holidays.for_country("BR")
