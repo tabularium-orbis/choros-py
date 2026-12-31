@@ -63,8 +63,8 @@ assert sc.name == "Santa Catarina"
 - `choros.holidays`: `for_country()`, `for_subdivision()`, `calendar()`,
   `supported_countries()`, `supported_subdivisions()`, `is_holiday()`, `holiday_on()`,
   `next_holiday()`, `between()`, `is_business_day()`, `add_business_days()` and
-  `business_days_between()` across 47 countries and 113 subdivisions. Uncovered years
-  raise `NoCoverageError`.
+  `business_days_between()` for the countries and subdivisions in the bundled
+  data. Uncovered years raise `NoCoverageError`.
 - `choros.timezone`: `by_id()`, `canonical()`, `resolve()`, `is_alias()`, `aliases()`,
   `by_country()`, `countries_for()`, `from_windows()`, `to_windows()`, `nearest()`,
   `is_valid()`, and `Zone.to_zoneinfo()` across 312 canonical IANA zones, 237 legacy
