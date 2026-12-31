@@ -8,8 +8,9 @@ from choros import holidays
 
 class HolidayTests(unittest.TestCase):
     def test_supported_calendars_and_metadata(self) -> None:
-        self.assertEqual(len(holidays.supported_countries()), 47)
-        self.assertEqual(len(holidays.supported_subdivisions()), 113)
+        # Minimums, so that data releases can add calendars but not drop them.
+        self.assertGreaterEqual(len(holidays.supported_countries()), 47)
+        self.assertGreaterEqual(len(holidays.supported_subdivisions()), 113)
 
         br = holidays.for_country(" br ")
         self.assertEqual((br.code, br.country, br.subdivision), ("BR", "BR", None))
