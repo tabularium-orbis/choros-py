@@ -37,6 +37,15 @@ class GenerateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "schema_version 3"):
             generate.load_manifest()
 
+    def test_iso_codes_release_is_optional(self) -> None:
+        upstream = {"iso_codes_ref": "abc", "source_releases": {"iso-codes": "1.0"}}
+        self.assertEqual(generate.iso_codes_source(upstream), "iso-codes 1.0 at commit abc")
+        for releases in ({"source_releases": {"cldr-json": "49.0.0"}}, {}):
+            self.assertEqual(
+                generate.iso_codes_source({"iso_codes_ref": "abc", **releases}),
+                "iso-codes at commit abc",
+            )
+
     def test_makeup_workdays(self) -> None:
         day = {"date": "2026-01-10", "status": "confirmed", "source": "https://example.org"}
         calendars = [
