@@ -5,6 +5,20 @@ All notable changes to this package are documented in this file. Versions follow
 
 ## [Unreleased]
 
+## [1.7.0] - 2027-01-02
+
+### Added
+
+- Denmark (`DK`): Friday after Ascension Day (`Banklukkedag`), Constitution Day (`Grundlovsdag`, June 5 — noted on Whit Monday in 2028), Christmas Eve (`Juleaftensdag`), and New Year's Eve (`Nytårsaftensdag`) for 2026–2030 with type `"bank"` from Danmarks Nationalbank.
+- Sweden (`SE`): Midsummer Eve (`Midsommarafton`), Christmas Eve (`Julafton`), and New Year's Eve (`Nyårsafton`) for 2026–2030 with type `"bank"` under Lag (1930:173) § 2.
+- Japan (`JP`): December 31, January 2, and January 3 (`銀行休業日`) for 2021–2027 with type `"bank"` from the Bank of Japan schedule, preserving existing national substitute holidays (such as `2023-01-02`).
+- Costa Rica (`CR`), Ecuador (`EC`), and Panama (`PA`) national holiday calendars for 2026–2030, bringing the holiday catalog to 60 countries (and 141 subdivisions).
+
+### Changed
+
+- Updated bundled data export to `v1.20270102.1`.
+- `is_holiday` now returns `True` on the added `DK`, `SE`, and `JP` `"bank"` dates, and business-day functions skip them. Filter by `type` to keep only `"national"` holidays.
+
 ## [1.6.0] - 2027-01-02
 
 ### Added
