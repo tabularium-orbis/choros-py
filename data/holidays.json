@@ -22786,6 +22786,947 @@
   ]
  },
  {
+  "code": "LI",
+  "country": "LI",
+  "weekend": [
+   "saturday",
+   "sunday"
+  ],
+  "sources": [
+   {
+    "country": "LI",
+    "url": "https://www.llv.li/"
+   }
+  ],
+  "years": [
+   {
+    "year": 2026,
+    "holidays": [
+     {
+      "date": "2026-01-01",
+      "name": "Neujahr",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-01-02",
+      "name": "Berchtoldstag",
+      "english_name": "Berchtold's Day",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-01-06",
+      "name": "Heilige Drei Könige",
+      "english_name": "Epiphany",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-02-02",
+      "name": "Mariä Lichtmess",
+      "english_name": "Candlemas",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-02-17",
+      "name": "Fasnachtsdienstag",
+      "english_name": "Shrove Tuesday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-03-19",
+      "name": "Hl. Josef",
+      "english_name": "St. Joseph's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-04-03",
+      "name": "Karfreitag",
+      "english_name": "Good Friday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-04-06",
+      "name": "Ostermontag",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-05-01",
+      "name": "Tag der Arbeit",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-05-14",
+      "name": "Christi Himmelfahrt",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-05-25",
+      "name": "Pfingstmontag",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-06-04",
+      "name": "Fronleichnam",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-08-15",
+      "name": "Staatsfeiertag",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-09-08",
+      "name": "Mariä Geburt",
+      "english_name": "Nativity of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-11-01",
+      "name": "Allerheiligen",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-12-08",
+      "name": "Mariä Empfängnis",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-12-24",
+      "name": "Heiligabend",
+      "english_name": "Christmas Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-12-25",
+      "name": "Weihnachten",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-12-26",
+      "name": "Stephanstag",
+      "english_name": "Saint Stephen's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2026-12-31",
+      "name": "Silvester",
+      "english_name": "New Year's Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     }
+    ]
+   },
+   {
+    "year": 2027,
+    "holidays": [
+     {
+      "date": "2027-01-01",
+      "name": "Neujahr",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-01-02",
+      "name": "Berchtoldstag",
+      "english_name": "Berchtold's Day",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-01-06",
+      "name": "Heilige Drei Könige",
+      "english_name": "Epiphany",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-02-02",
+      "name": "Mariä Lichtmess",
+      "english_name": "Candlemas",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-02-09",
+      "name": "Fasnachtsdienstag",
+      "english_name": "Shrove Tuesday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-03-19",
+      "name": "Hl. Josef",
+      "english_name": "St. Joseph's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-03-26",
+      "name": "Karfreitag",
+      "english_name": "Good Friday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-03-29",
+      "name": "Ostermontag",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-05-01",
+      "name": "Tag der Arbeit",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-05-06",
+      "name": "Christi Himmelfahrt",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-05-17",
+      "name": "Pfingstmontag",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-05-27",
+      "name": "Fronleichnam",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-08-15",
+      "name": "Staatsfeiertag",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-09-08",
+      "name": "Mariä Geburt",
+      "english_name": "Nativity of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-11-01",
+      "name": "Allerheiligen",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-12-08",
+      "name": "Mariä Empfängnis",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-12-24",
+      "name": "Heiligabend",
+      "english_name": "Christmas Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-12-25",
+      "name": "Weihnachten",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-12-26",
+      "name": "Stephanstag",
+      "english_name": "Saint Stephen's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2027-12-31",
+      "name": "Silvester",
+      "english_name": "New Year's Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     }
+    ]
+   },
+   {
+    "year": 2028,
+    "holidays": [
+     {
+      "date": "2028-01-01",
+      "name": "Neujahr",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-01-02",
+      "name": "Berchtoldstag",
+      "english_name": "Berchtold's Day",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-01-06",
+      "name": "Heilige Drei Könige",
+      "english_name": "Epiphany",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-02-02",
+      "name": "Mariä Lichtmess",
+      "english_name": "Candlemas",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-02-29",
+      "name": "Fasnachtsdienstag",
+      "english_name": "Shrove Tuesday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-03-19",
+      "name": "Hl. Josef",
+      "english_name": "St. Joseph's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-04-14",
+      "name": "Karfreitag",
+      "english_name": "Good Friday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-04-17",
+      "name": "Ostermontag",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-05-01",
+      "name": "Tag der Arbeit",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-05-25",
+      "name": "Christi Himmelfahrt",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-06-05",
+      "name": "Pfingstmontag",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-06-15",
+      "name": "Fronleichnam",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-08-15",
+      "name": "Staatsfeiertag",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-09-08",
+      "name": "Mariä Geburt",
+      "english_name": "Nativity of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-11-01",
+      "name": "Allerheiligen",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-12-08",
+      "name": "Mariä Empfängnis",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-12-24",
+      "name": "Heiligabend",
+      "english_name": "Christmas Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-12-25",
+      "name": "Weihnachten",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-12-26",
+      "name": "Stephanstag",
+      "english_name": "Saint Stephen's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2028-12-31",
+      "name": "Silvester",
+      "english_name": "New Year's Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     }
+    ]
+   },
+   {
+    "year": 2029,
+    "holidays": [
+     {
+      "date": "2029-01-01",
+      "name": "Neujahr",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-01-02",
+      "name": "Berchtoldstag",
+      "english_name": "Berchtold's Day",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-01-06",
+      "name": "Heilige Drei Könige",
+      "english_name": "Epiphany",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-02-02",
+      "name": "Mariä Lichtmess",
+      "english_name": "Candlemas",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-02-13",
+      "name": "Fasnachtsdienstag",
+      "english_name": "Shrove Tuesday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-03-19",
+      "name": "Hl. Josef",
+      "english_name": "St. Joseph's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-03-30",
+      "name": "Karfreitag",
+      "english_name": "Good Friday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-04-02",
+      "name": "Ostermontag",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-05-01",
+      "name": "Tag der Arbeit",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-05-10",
+      "name": "Christi Himmelfahrt",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-05-21",
+      "name": "Pfingstmontag",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-05-31",
+      "name": "Fronleichnam",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-08-15",
+      "name": "Staatsfeiertag",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-09-08",
+      "name": "Mariä Geburt",
+      "english_name": "Nativity of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-11-01",
+      "name": "Allerheiligen",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-12-08",
+      "name": "Mariä Empfängnis",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-12-24",
+      "name": "Heiligabend",
+      "english_name": "Christmas Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-12-25",
+      "name": "Weihnachten",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-12-26",
+      "name": "Stephanstag",
+      "english_name": "Saint Stephen's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2029-12-31",
+      "name": "Silvester",
+      "english_name": "New Year's Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     }
+    ]
+   },
+   {
+    "year": 2030,
+    "holidays": [
+     {
+      "date": "2030-01-01",
+      "name": "Neujahr",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-01-02",
+      "name": "Berchtoldstag",
+      "english_name": "Berchtold's Day",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-01-06",
+      "name": "Heilige Drei Könige",
+      "english_name": "Epiphany",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-02-02",
+      "name": "Mariä Lichtmess",
+      "english_name": "Candlemas",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-03-05",
+      "name": "Fasnachtsdienstag",
+      "english_name": "Shrove Tuesday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-03-19",
+      "name": "Hl. Josef",
+      "english_name": "St. Joseph's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-04-19",
+      "name": "Karfreitag",
+      "english_name": "Good Friday",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-04-22",
+      "name": "Ostermontag",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-05-01",
+      "name": "Tag der Arbeit",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-05-30",
+      "name": "Christi Himmelfahrt",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-06-10",
+      "name": "Pfingstmontag",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-06-20",
+      "name": "Fronleichnam",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-08-15",
+      "name": "Staatsfeiertag",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-09-08",
+      "name": "Mariä Geburt",
+      "english_name": "Nativity of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-11-01",
+      "name": "Allerheiligen",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-12-08",
+      "name": "Mariä Empfängnis",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-12-24",
+      "name": "Heiligabend",
+      "english_name": "Christmas Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-12-25",
+      "name": "Weihnachten",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-12-26",
+      "name": "Stephanstag",
+      "english_name": "Saint Stephen's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     },
+     {
+      "date": "2030-12-31",
+      "name": "Silvester",
+      "english_name": "New Year's Eve",
+      "type": "government",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.llv.li/"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "code": "LT",
   "country": "LT",
   "weekend": [
@@ -24820,6 +25761,615 @@
       "status": "calculated",
       "observed": false,
       "source": "https://likumi.lv/ta/id/72654-par-svetku-atceres-un-atzimejamam-dienam"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "MC",
+  "country": "MC",
+  "weekend": [
+   "saturday",
+   "sunday"
+  ],
+  "sources": [
+   {
+    "country": "MC",
+    "url": "https://monservicepublic.gouv.mc/",
+    "published": "1966-02-18"
+   }
+  ],
+  "years": [
+   {
+    "year": 2026,
+    "holidays": [
+     {
+      "date": "2026-01-01",
+      "name": "Jour de l'An",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-01-27",
+      "name": "Sainte Dévote",
+      "english_name": "St. Devota's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-04-06",
+      "name": "Lundi de Pâques",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-05-01",
+      "name": "Fête du Travail",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-05-14",
+      "name": "Ascension",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-05-25",
+      "name": "Lundi de Pentecôte",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-06-04",
+      "name": "Fête-Dieu",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-08-15",
+      "name": "Assomption",
+      "english_name": "Assumption of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-11-01",
+      "name": "Toussaint",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-11-02",
+      "name": "Toussaint",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": true,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-11-19",
+      "name": "Fête de S.A.S. le Prince Souverain",
+      "english_name": "National Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-12-08",
+      "name": "Immaculée Conception",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2026-12-25",
+      "name": "Noël",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     }
+    ]
+   },
+   {
+    "year": 2027,
+    "holidays": [
+     {
+      "date": "2027-01-01",
+      "name": "Jour de l'An",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-01-27",
+      "name": "Sainte Dévote",
+      "english_name": "St. Devota's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-03-29",
+      "name": "Lundi de Pâques",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-05-01",
+      "name": "Fête du Travail",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-05-06",
+      "name": "Ascension",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-05-17",
+      "name": "Lundi de Pentecôte",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-05-27",
+      "name": "Fête-Dieu",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-08-15",
+      "name": "Assomption",
+      "english_name": "Assumption of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-08-16",
+      "name": "Assomption",
+      "english_name": "Assumption of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": true,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-11-01",
+      "name": "Toussaint",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-11-19",
+      "name": "Fête de S.A.S. le Prince Souverain",
+      "english_name": "National Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-12-08",
+      "name": "Immaculée Conception",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2027-12-25",
+      "name": "Noël",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     }
+    ]
+   },
+   {
+    "year": 2028,
+    "holidays": [
+     {
+      "date": "2028-01-01",
+      "name": "Jour de l'An",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-01-27",
+      "name": "Sainte Dévote",
+      "english_name": "St. Devota's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-04-17",
+      "name": "Lundi de Pâques",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-05-01",
+      "name": "Fête du Travail",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-05-25",
+      "name": "Ascension",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-06-05",
+      "name": "Lundi de Pentecôte",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-06-15",
+      "name": "Fête-Dieu",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-08-15",
+      "name": "Assomption",
+      "english_name": "Assumption of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-11-01",
+      "name": "Toussaint",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-11-19",
+      "name": "Fête de S.A.S. le Prince Souverain",
+      "english_name": "National Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-11-20",
+      "name": "Fête de S.A.S. le Prince Souverain",
+      "english_name": "National Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": true,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-12-08",
+      "name": "Immaculée Conception",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2028-12-25",
+      "name": "Noël",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     }
+    ]
+   },
+   {
+    "year": 2029,
+    "holidays": [
+     {
+      "date": "2029-01-01",
+      "name": "Jour de l'An",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-01-27",
+      "name": "Sainte Dévote",
+      "english_name": "St. Devota's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-04-02",
+      "name": "Lundi de Pâques",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-05-01",
+      "name": "Fête du Travail",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-05-10",
+      "name": "Ascension",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-05-21",
+      "name": "Lundi de Pentecôte",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-05-31",
+      "name": "Fête-Dieu",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-08-15",
+      "name": "Assomption",
+      "english_name": "Assumption of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-11-01",
+      "name": "Toussaint",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-11-19",
+      "name": "Fête de S.A.S. le Prince Souverain",
+      "english_name": "National Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-12-08",
+      "name": "Immaculée Conception",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2029-12-25",
+      "name": "Noël",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     }
+    ]
+   },
+   {
+    "year": 2030,
+    "holidays": [
+     {
+      "date": "2030-01-01",
+      "name": "Jour de l'An",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-01-27",
+      "name": "Sainte Dévote",
+      "english_name": "St. Devota's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-04-22",
+      "name": "Lundi de Pâques",
+      "english_name": "Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-05-01",
+      "name": "Fête du Travail",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-05-30",
+      "name": "Ascension",
+      "english_name": "Ascension Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-06-10",
+      "name": "Lundi de Pentecôte",
+      "english_name": "Whit Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-06-20",
+      "name": "Fête-Dieu",
+      "english_name": "Corpus Christi",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-08-15",
+      "name": "Assomption",
+      "english_name": "Assumption of Mary",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-11-01",
+      "name": "Toussaint",
+      "english_name": "All Saints' Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-11-19",
+      "name": "Fête de S.A.S. le Prince Souverain",
+      "english_name": "National Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-12-08",
+      "name": "Immaculée Conception",
+      "english_name": "Immaculate Conception",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
+     },
+     {
+      "date": "2030-12-25",
+      "name": "Noël",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://monservicepublic.gouv.mc/"
      }
     ]
    }
@@ -31654,6 +33204,607 @@
       "status": "calculated",
       "observed": false,
       "source": "https://legislatie.just.ro/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "RS",
+  "country": "RS",
+  "weekend": [
+   "saturday",
+   "sunday"
+  ],
+  "sources": [
+   {
+    "country": "RS",
+    "url": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+   }
+  ],
+  "years": [
+   {
+    "year": 2026,
+    "holidays": [
+     {
+      "date": "2026-01-01",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-01-02",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-01-07",
+      "name": "Božić",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-02-15",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-02-16",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-02-17",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": true,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-04-10",
+      "name": "Veliki petak",
+      "english_name": "Orthodox Good Friday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-04-11",
+      "name": "Velika subota",
+      "english_name": "Orthodox Holy Saturday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-04-12",
+      "name": "Vaskrs",
+      "english_name": "Orthodox Easter Sunday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-04-13",
+      "name": "Vaskršnji ponedeljak",
+      "english_name": "Orthodox Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-05-01",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-05-02",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2026-11-11",
+      "name": "Dan primirja u Prvom svetskom ratu",
+      "english_name": "Armistice Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     }
+    ]
+   },
+   {
+    "year": 2027,
+    "holidays": [
+     {
+      "date": "2027-01-01",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-01-02",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-01-07",
+      "name": "Božić",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-02-15",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-02-16",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-04-30",
+      "name": "Veliki petak",
+      "english_name": "Orthodox Good Friday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-05-01",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "note": "Velika subota",
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-05-02",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "note": "Vaskrs",
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-05-03",
+      "name": "Vaskršnji ponedeljak",
+      "english_name": "Orthodox Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-05-04",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": true,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2027-11-11",
+      "name": "Dan primirja u Prvom svetskom ratu",
+      "english_name": "Armistice Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     }
+    ]
+   },
+   {
+    "year": 2028,
+    "holidays": [
+     {
+      "date": "2028-01-01",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-01-02",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-01-03",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": true,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-01-07",
+      "name": "Božić",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-02-15",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-02-16",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-04-14",
+      "name": "Veliki petak",
+      "english_name": "Orthodox Good Friday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-04-15",
+      "name": "Velika subota",
+      "english_name": "Orthodox Holy Saturday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-04-16",
+      "name": "Vaskrs",
+      "english_name": "Orthodox Easter Sunday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-04-17",
+      "name": "Vaskršnji ponedeljak",
+      "english_name": "Orthodox Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-05-01",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-05-02",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2028-11-11",
+      "name": "Dan primirja u Prvom svetskom ratu",
+      "english_name": "Armistice Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     }
+    ]
+   },
+   {
+    "year": 2029,
+    "holidays": [
+     {
+      "date": "2029-01-01",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-01-02",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-01-07",
+      "name": "Božić",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-02-15",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-02-16",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-04-06",
+      "name": "Veliki petak",
+      "english_name": "Orthodox Good Friday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-04-07",
+      "name": "Velika subota",
+      "english_name": "Orthodox Holy Saturday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-04-08",
+      "name": "Vaskrs",
+      "english_name": "Orthodox Easter Sunday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-04-09",
+      "name": "Vaskršnji ponedeljak",
+      "english_name": "Orthodox Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-05-01",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-05-02",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-11-11",
+      "name": "Dan primirja u Prvom svetskom ratu",
+      "english_name": "Armistice Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2029-11-12",
+      "name": "Dan primirja u Prvom svetskom ratu",
+      "english_name": "Armistice Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": true,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     }
+    ]
+   },
+   {
+    "year": 2030,
+    "holidays": [
+     {
+      "date": "2030-01-01",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-01-02",
+      "name": "Nova godina",
+      "english_name": "New Year's Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-01-07",
+      "name": "Božić",
+      "english_name": "Christmas Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-02-15",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-02-16",
+      "name": "Sretenje – Dan državnosti Srbije",
+      "english_name": "Statehood Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-04-26",
+      "name": "Veliki petak",
+      "english_name": "Orthodox Good Friday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-04-27",
+      "name": "Velika subota",
+      "english_name": "Orthodox Holy Saturday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-04-28",
+      "name": "Vaskrs",
+      "english_name": "Orthodox Easter Sunday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-04-29",
+      "name": "Vaskršnji ponedeljak",
+      "english_name": "Orthodox Easter Monday",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-05-01",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-05-02",
+      "name": "Praznik rada",
+      "english_name": "Labour Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
+     },
+     {
+      "date": "2030-11-11",
+      "name": "Dan primirja u Prvom svetskom ratu",
+      "english_name": "Armistice Day",
+      "type": "national",
+      "status": "calculated",
+      "observed": false,
+      "source": "https://www.paragraf.rs/propisi/zakon_o_drzavnim_i_drugim_praznicima_u_republici_srbiji.html"
      }
     ]
    }
